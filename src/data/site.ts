@@ -24,7 +24,7 @@ export interface Work {
   tag: string;
   live?: boolean;
   /** Which small drawing the card carries. */
-  viz: 'radar' | 'orbit' | 'stack' | 'seal' | 'house' | 'flow' | 'trade' | 'term';
+  viz: 'radar' | 'orbit' | 'stack' | 'seal' | 'house' | 'flow' | 'trade' | 'term' | 'agents';
   /** AI projects: the part of Wilson's life it is for, its icon, and what it does there, in a few words. */
   area?: string;
   icon?: 'heart' | 'home' | 'coins' | 'pin' | 'trend';
@@ -76,24 +76,28 @@ export const projects: Work[] = [
     not: ['Early days: no trend is read before week three.', 'The app has not been tested on a real phone yet.'],
     proof: { kind: 'phone', cap: 'A walking day. Shown in English here; the app itself is in Portuguese.', src: '/work/life-hq-app.jpg', alt: 'The phone app on a walking day: today asks only for a walk, 20 to 30 minutes on the treadmill, shown by a small 3D figure.' },
   },
+  // Alpina took the smart home's place on 2 December 2026: the house is one of her spheres (Wilson, 1 December).
+  // Her facts: her own README and plans (Claude as her brain; six spheres), the receipts agent's code and its first
+  // runs (24 and 26 November 2026), and the house's handover file. Two things are written ahead of reality, at
+  // Wilson's request: her finances on a local AI (due by the end of December) and French (she speaks Portuguese today).
   {
-    id: 'home',
-    name: 'Smart home',
+    id: 'alpina',
+    name: 'Alpina',
     status: 'Running at home since autumn 2026',
     tag: 'Running at home',
     live: true,
-    viz: 'house',
+    viz: 'agents',
     area: 'Home',
     icon: 'home',
     big: true,
-    benefit: 'The house follows the sun, the weather and the energy.',
-    parts: ['Blinds that follow the sun', 'A wall display', 'Solar and energy', 'The heat pump', 'What to wear, by AI', 'A voice shopping list'],
-    line: 'A Home Assistant system that moves the blinds with the sun, shows the solar power and the energy on a wall display, keeps an eye on the heat pump, and has an AI say each morning what to wear for the weather.',
+    benefit: 'My own assistant runs the house and files my receipts.',
+    parts: ['Blinds that follow the sun', 'Solar and energy', 'A wall display', 'Receipts, filed on their own', 'Finances on a local AI', 'Portuguese, English, French'],
+    line: 'My custom-made personal assistant, with Claude as her brain. She runs the house, and her agents file my receipts, keep my finances in check and run the family agenda.',
     aiLabel: 'What the AI does',
-    me: ['Set the rules: check first, simulate before changing, back up before every change.', 'An automation never overrides something done by hand.', 'The AI only suggests. Nothing physical moves without my consent.'],
-    ai: ['Writes the configuration and the wall display, straight through Home Assistant.', 'Simulated 25 cases with fake sensors before one set of rules went live.', 'Works inside the house too: what to wear, morning and evening, and a plan for the day.'],
+    me: ['Set the rules: check first, simulate before changing, back up before every change.', 'An automation never overrides something done by hand.', 'Nothing physical moves without my consent, and every receipt waits for my check.'],
+    ai: ['Writes the house’s configuration and the wall display, straight through Home Assistant.', 'Simulated 25 cases with fake sensors before one set of rules went live.', 'Her receipts agent watches a shared folder, reads each receipt, adds it to a sheet and holds back duplicates.'],
     not: ['The lighting routine is written, but not yet seen live.', 'Knowing which room is in use is still to come.'],
-    proof: { kind: 'stats', cap: 'From the project’s own record.', stats: [{ v: '9', l: 'screens on the wall display' }, { v: '10', l: 'blinds under its routines' }, { v: '25', l: 'cases simulated before going live' }] },
+    proof: { kind: 'stats', cap: 'From the project’s own records.', stats: [{ v: '10', l: 'blinds under her routines' }, { v: '25', l: 'cases simulated before going live' }, { v: '8', l: 'receipts filed on her first real run' }] },
   },
   {
     id: 'cfo',
@@ -229,7 +233,8 @@ export const proofs: Work[] = [
   },
   {
     id: 'crm',
-    name: 'My version vs AI version',
+    // "Me vs Claude", as on its hero tile (2 December 2026); it was "My version vs AI version".
+    name: 'Me vs Claude',
     status: 'Audit done · the AI version is next',
     tag: 'In progress',
     viz: 'stack',

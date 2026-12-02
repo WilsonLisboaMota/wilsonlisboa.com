@@ -8,28 +8,41 @@ import Tile from './Tile.astro';
 import Sheet from './Sheet.astro';
 import Title from './Title.astro';
 
-// The AI drawing from the hero: about 44 curves that start scattered and converge on one point.
-const fx = 268, fy = 112;
-let seed = 7;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-let sig = '', pulses = '', np = 0;
-for (let i = 0; i < 44; i++) {
-  const sx = rnd() * 150, sy = 10 + rnd() * 180;
-  const c1x = sx + 60 + rnd() * 60, c1y = sy + (rnd() - .5) * 60, c2x = fx - 70 - rnd() * 40, c2y = fy + (sy - fy) * (0.25 + rnd() * 0.3);
-  const d = `M${sx.toFixed(1)} ${sy.toFixed(1)}C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${fx} ${fy}`;
-  sig += `<path d="${d}" style="--dl:${(rnd() * 0.5).toFixed(2)}s"/>`;
-  // Once drawn, a light runs down a few of the lines into the point, one after another, and the point answers.
-  if (i % 7 === 3) pulses += `<path class="pl" pathLength="100" d="${d}" style="--pd:${(np++ * 0.55).toFixed(2)}s"/>`;
-}
-sig += pulses + `<circle class="ring" cx="${fx}" cy="${fy}" r="3.5"/><circle cx="${fx}" cy="${fy}" r="3.5"/>`;
-
+// The chapter's drawing is Alpina's galaxy, as on her tile in the hero (2 December 2026): her spheres (home, health,
+// projects, money, personal) round her, and the energy running from each one into her. It replaced the old hero's
+// AI drawing, which no longer appears anywhere. Drawn in the chapter's own strokes: the lines draw themselves, then
+// a light runs down each link into her, one after another. Hollow planets are planned.
+const at = (x: number, y: number) => [+(x * 1.05 + 24).toFixed(1), +(y * 0.78 + 6).toFixed(1)];
+const [cx, cy] = at(130, 120);
+const spheres = [
+  { c: '#5AA8F5', p: [56, 170], pl: [[22, 150], [30, 200], [64, 212], [92, 196]], plan: [] as number[] },
+  { c: '#5BD68F', p: [58, 66], pl: [[22, 50], [24, 92], [70, 30], [96, 52]], plan: [] },
+  { c: '#F0896B', p: [148, 30], pl: [[124, 10], [176, 12], [182, 44]], plan: [] },
+  { c: '#F4C15A', p: [226, 92], pl: [[246, 70]], plan: [0] },
+  { c: '#B68CF0', p: [204, 190], pl: [[240, 176], [236, 214], [206, 226], [172, 220]], plan: [2, 3] },
+];
+let sig = '', dots = '';
+spheres.forEach((s, i) => {
+  const [x, y] = at(s.p[0], s.p[1]);
+  s.pl.forEach(([px, py], j) => {
+    const [qx, qy] = at(px, py);
+    sig += `<path class="pt" d="M${x} ${y}L${qx} ${qy}" style="stroke:${s.c};--dl:${(0.5 + i * 0.1).toFixed(2)}s"/>`;
+    dots += s.plan.includes(j)
+      ? `<circle class="pn" cx="${qx}" cy="${qy}" r="2.2" style="stroke:${s.c}"/>`
+      : `<circle cx="${qx}" cy="${qy}" r="2.2" style="fill:${s.c}"/>`;
+  });
+  sig += `<path d="M${x} ${y}L${cx} ${cy}" style="stroke:${s.c};--dl:${(i * 0.12).toFixed(2)}s"/>`;
+  sig += `<path class="pl" pathLength="100" d="M${x} ${y}L${cx} ${cy}" style="stroke:${s.c};--pd:${(i * 0.68).toFixed(2)}s"/>`;
+  dots += `<circle cx="${x}" cy="${y}" r="5" style="fill:${s.c}"/>`;
+});
+sig += dots + `<circle class="ring" cx="${cx}" cy="${cy}" r="7" style="stroke:#EFE6D2"/><circle cx="${cx}" cy="${cy}" r="7" style="fill:#EFE6D2"/>`;
 ---
 <section class="sx" id="ai" data-sec data-glow aria-labelledby="ai-t">
   <div class="glow" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#wl-dark)" /></svg></div>
   <div class="w">
     <div class="hd">
-      <div class="ent"><svg class="sig" viewBox="0 0 320 200" aria-hidden="true" set:html={sig}></svg><p class="ent-n">Artificial Intelligence</p></div>
-      <Title id="ai-t" a="AI brings speed." b="We bring judgement." />
+      <div class="ent"><svg class="sig sig-gal" viewBox="0 0 320 200" aria-hidden="true" set:html={sig}></svg><p class="ent-n">Artificial Intelligence</p></div>
+      <Title id="ai-t" a="My home, my health and my money each have an AI." />
     </div>
 
     <h3 class="sub">My AI projects</h3>

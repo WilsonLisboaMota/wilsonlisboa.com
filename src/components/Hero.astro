@@ -1,40 +1,448 @@
 ---
-// The hero: a living data membrane the visitor scrolls through (WebGL, see src/scripts/membrane.js).
+// The hero (2 December 2026): who I am, in one line, and a mosaic of the things I do. Approved as the stage-9
+// sketch, version 12 (stage-9-hero-de-raiz/mosaico-v12.html), with one change: the smallest tile is a live
+// dashboard of the visitor's own visit. Styles in hero.css; the behaviour is the inline script below, so it never
+// waits for a request (the opening covers the page until it runs).
 import '../styles/hero.css';
 ---
-<section class="hero" id="top" aria-labelledby="title">
-  <div class="stage">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <canvas id="fx" aria-hidden="true"></canvas>
-    <p class="sr-only">Visual: a translucent surface made of fine lines, with a line chart running across it. Three structures behind it push it into shape. Scrolling carries you through the surface to the other side, where the three become visible: Business Intelligence, Artificial Intelligence and Leadership. The data is illustrative.</p>
+<!-- The opening plays once per visit, only with motion allowed, and never when the visitor arrives at a chapter
+     (a link to /#ai, say). Decided before the first paint, so nothing flashes. -->
+<script is:inline>
+(function (d) {
+  var intro = false;
+  try { intro = !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && !sessionStorage.getItem('hz-seen'); } catch (e) {}
+  d.classList.add(intro ? 'hz-intro' : 'hz-run');
+})(document.documentElement);
+</script>
+<div class="hz-zoom" aria-hidden="true"></div>
 
-    <header class="top">
-      <a class="name" href="#top"><b>Wilson Mota</b><span>Business Intelligence Manager</span></a>
-    </header>
+<section class="hero" id="top" aria-labelledby="hz-name">
+  <header class="me">
+    <img class="ph" style="--i:0" src="/cv/photo.jpg" fetchpriority="high" alt="Wilson Mota" width="64" height="64">
+    <h1 id="hz-name" style="--i:1">Wilson Mota<i>.</i></h1>
+    <p class="role" style="--i:2">Business Intelligence Manager</p>
+    <p class="lede" style="--i:3">Reports and dashboards are a tiny fraction of what I do.</p>
+  </header>
 
-    <div class="copy" id="copy">
-      <h1 id="title"><span>Beyond the</span> <span>dashboards<span class="dot">.</span></span></h1>
-      <div class="under">
-        <p class="lede">What if the reports I build are only a fraction of what I can deliver?</p>
-        <a class="cta" href="#work"><span>Step behind the dashboard</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
+  <nav class="mosaic" aria-label="What I do">
+    <a class="mtile t-dash" data-k="d" href="#bi">
+      <span class="art"><svg class="dash vis" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <text class="v-tt" x="20" y="29">Your visit</text>
+        <text class="v-pv" x="20" y="41">Only in your browser. Nothing is sent.</text>
+        <rect class="chip" x="324" y="15" width="56" height="18" rx="9"/><circle class="v-dot" cx="336" cy="24" r="3.2"/><text class="v-lv" x="344" y="27.2">LIVE</text>
+        <g style="--k:0"><rect class="card" x="20" y="48" width="112" height="58" rx="8"/><text class="v-kl" x="32" y="64" data-l="time">SECONDS HERE</text><text class="v-kv kv" style="--k:0" x="32" y="94" data-v="time">0</text></g>
+        <g style="--k:1"><rect class="card" x="144" y="48" width="112" height="58" rx="8"/><text class="v-kl" x="156" y="64">BOXES SEEN</text><text class="v-kv kv" style="--k:1" x="156" y="94" data-v="seen">0/6</text><rect class="pg" x="210" y="84" width="34" height="6" rx="3"/><rect class="pgf" x="210" y="84" width="34" height="6" rx="3"/></g>
+        <g style="--k:2"><rect class="card" x="268" y="48" width="112" height="58" rx="8"/><text class="v-kl" x="280" y="64">MOST TIME</text><text class="v-kv kv" style="--k:2" x="280" y="92" data-v="most">—</text></g>
+        <rect class="card" x="20" y="118" width="236" height="164" rx="8"/>
+        <text class="v-kl" x="32" y="136">ACTIVITY · LAST MINUTE</text>
+        <path class="gl" d="M32 166H244M32 198H244M32 230H244M32 262H244"/>
+        <path class="ar" d="M32 262H244V262H32Z"/><path class="ln" d="M32 262H244"/><circle class="nw" cx="244" cy="262" r="3.6"/>
+        <rect class="card" x="268" y="118" width="112" height="164" rx="8"/>
+        <text class="v-kl" x="280" y="136">TIME PER BOX</text>
+        <g class="bv" data-b="a" style="--v:.04"><rect class="br" style="--k:0" x="281.0" y="160" width="10" height="106" rx="3"/></g><g class="bv" data-b="m" style="--v:.04"><rect class="br" style="--k:1" x="296.6" y="160" width="10" height="106" rx="3"/></g><g class="bv" data-b="t" style="--v:.04"><rect class="br" style="--k:2" x="312.2" y="160" width="10" height="106" rx="3"/></g><g class="bv" data-b="l" style="--v:.04"><rect class="br" style="--k:3" x="327.8" y="160" width="10" height="106" rx="3"/></g><g class="bv" data-b="b" style="--v:.04"><rect class="br" style="--k:4" x="343.4" y="160" width="10" height="106" rx="3"/></g><g class="bv" data-b="d" style="--v:.04"><rect class="br" style="--k:5" x="359.0" y="160" width="10" height="106" rx="3"/></g>
+      </svg></span>
+      <span class="fact">Where I started, in 2019. Today I look after their governance, security and scale.</span>
+      <span class="nm">Reporting<br>platforms</span>
+    </a>
 
-    <!-- The sentence is the menu (12 November 2026). Each of its three parts is a link: pointing at one lights its
-         force in the picture, as pointing at the force's own word does, and choosing it opens that chapter (see the
-         labels in membrane.js). The words in the picture stay buttons too. -->
-    <div class="behind" id="behind">
-      <p class="big">I <a class="say" href="#bi" data-k="0">design data platforms</a>, <a class="say" href="#ai" data-k="1">build with AI</a> and <a class="say" href="#leadership" data-k="2">lead a BI team</a>.</p>
-      <p class="pick" aria-hidden="true"><i></i><span id="hint" hidden>Choose one to explore</span></p>
-    </div>
+    <a class="mtile t-vs" data-k="m" href="#bi" data-open="sheet-crm">
+      <span class="art"><span class="duel" aria-hidden="true">
+        <span class="card c-me"><svg viewBox="0 0 150 200" aria-hidden="true">
+            <defs><clipPath id="kc-me"><rect x="8" y="30" width="134" height="162"/></clipPath></defs>
+            <rect width="150" height="200" fill="#F2F5F3"/>
+            <rect x="10" y="10" width="26" height="13" rx="6.5" fill="#E0952F"/><text class="k-tt" x="23" y="19.6" text-anchor="middle" fill="#021C2A">ME</text>
+            <rect x="96" y="13" width="44" height="7" rx="3.5" fill="rgba(2,28,42,.1)"/>
+            <g class="k-st s0" clip-path="url(#kc-me)"><g class="k-code"><rect x="16" y="38" width="18" height="4" rx="2" fill="#1A6FB0"/><rect x="38" y="38" width="34" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="24" y="49" width="24" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="52" y="49" width="30" height="4" rx="2" fill="#B86A0E"/><rect x="16" y="60" width="12" height="4" rx="2" fill="#1A6FB0"/><rect x="32" y="60" width="20" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="56" y="60" width="26" height="4" rx="2" fill="#B86A0E"/><rect x="16" y="71" width="40" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="24" y="82" width="22" height="4" rx="2" fill="#1A6FB0"/><rect x="50" y="82" width="34" height="4" rx="2" fill="#B86A0E"/><rect x="16" y="93" width="28" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="48" y="93" width="22" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="16" y="104" width="16" height="4" rx="2" fill="#1A6FB0"/><rect x="36" y="104" width="30" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="70" y="104" width="20" height="4" rx="2" fill="#B86A0E"/><rect x="24" y="115" width="36" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="16" y="126" width="20" height="4" rx="2" fill="#1A6FB0"/><rect x="40" y="126" width="28" height="4" rx="2" fill="#B86A0E"/><rect x="16" y="137" width="26" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="46" y="137" width="30" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="24" y="148" width="14" height="4" rx="2" fill="#1A6FB0"/><rect x="42" y="148" width="24" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="16" y="159" width="38" height="4" rx="2" fill="#B86A0E"/><rect x="16" y="170" width="18" height="4" rx="2" fill="#1A6FB0"/><rect x="38" y="170" width="26" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="68" y="170" width="22" height="4" rx="2" fill="#B86A0E"/><rect x="24" y="181" width="30" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="16" y="192" width="22" height="4" rx="2" fill="#1A6FB0"/><rect x="42" y="192" width="18" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="16" y="203" width="30" height="4" rx="2" fill="#B86A0E"/><rect x="50" y="203" width="20" height="4" rx="2" fill="rgba(2,28,42,.28)"/><rect x="24" y="214" width="16" height="4" rx="2" fill="#1A6FB0"/><rect x="44" y="214" width="32" height="4" rx="2" fill="#B86A0E"/><rect x="16" y="225" width="34" height="4" rx="2" fill="rgba(2,28,42,.28)"/></g></g>
+            <g class="k-st s1"><rect x="10" y="34" width="130" height="152" rx="7" fill="#fff"/><rect x="20" y="44" width="50" height="5" rx="2.5" fill="rgba(2,28,42,.15)"/>
+              <rect class="k-bar" style="--j:0" x="17" y="80" width="14" height="96" rx="3" fill="#1A9AE4"/><rect class="k-bar" style="--j:1" x="37" y="106" width="14" height="70" rx="3" fill="#8FD0FF"/><rect class="k-bar" style="--j:2" x="57" y="66" width="14" height="110" rx="3" fill="#1A9AE4"/><rect class="k-bar" style="--j:3" x="77" y="118" width="14" height="58" rx="3" fill="#8FD0FF"/><rect class="k-bar" style="--j:4" x="97" y="52" width="14" height="124" rx="3" fill="#1A9AE4"/><rect class="k-bar" style="--j:5" x="117" y="92" width="14" height="84" rx="3" fill="#8FD0FF"/></g>
+            <g class="k-st s2"><rect x="10" y="34" width="130" height="152" rx="7" fill="#fff"/><rect x="20" y="44" width="56" height="5" rx="2.5" fill="rgba(2,28,42,.15)"/>
+              <g class="k-line"><path d="M18 160L38 140L58 148L78 112L98 122L118 86L134 92V176H18Z" fill="rgba(26,154,228,.15)"/><path d="M18 160L38 140L58 148L78 112L98 122L118 86L134 92" fill="none" stroke="#1A9AE4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></g></g>
+            <g class="k-st s3">
+              <rect class="k-pc" style="--j:0" x="10" y="32" width="62" height="6" rx="3" fill="rgba(2,28,42,.2)"/>
+              <g class="k-pc" style="--j:1"><rect x="10" y="44" width="40" height="26" rx="4" fill="#fff"/><rect x="16" y="50" width="18" height="3" rx="1.5" fill="rgba(2,28,42,.2)"/><rect x="16" y="57" width="24" height="7" rx="2" fill="#021C2A" opacity=".82"/></g><g class="k-pc" style="--j:2"><rect x="55" y="44" width="40" height="26" rx="4" fill="#fff"/><rect x="61" y="50" width="18" height="3" rx="1.5" fill="rgba(2,28,42,.2)"/><rect x="61" y="57" width="18" height="7" rx="2" fill="#021C2A" opacity=".82"/></g><g class="k-pc" style="--j:3"><rect x="100" y="44" width="40" height="26" rx="4" fill="#fff"/><rect x="106" y="50" width="18" height="3" rx="1.5" fill="rgba(2,28,42,.2)"/><rect x="106" y="57" width="22" height="7" rx="2" fill="#021C2A" opacity=".82"/></g>
+              <g class="k-pc" style="--j:4"><rect x="10" y="76" width="62" height="60" rx="4" fill="#fff"/><rect x="18" y="102" width="7" height="26" rx="1.5" fill="#1A9AE4"/><rect x="28" y="88" width="7" height="40" rx="1.5" fill="#8FD0FF"/><rect x="38" y="96" width="7" height="32" rx="1.5" fill="#1A9AE4"/><rect x="48" y="82" width="7" height="46" rx="1.5" fill="#8FD0FF"/><rect x="58" y="92" width="7" height="36" rx="1.5" fill="#1A9AE4"/></g>
+              <g class="k-pc" style="--j:5"><rect x="78" y="76" width="62" height="60" rx="4" fill="#fff"/><path d="M84 126L94 116L104 120L114 100L124 106L134 90" fill="none" stroke="#1A9AE4" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+              <g class="k-pc" style="--j:6"><rect x="10" y="142" width="130" height="46" rx="4" fill="#fff"/><rect x="18" y="150" width="114" height="5" rx="2" fill="rgba(2,28,42,.18)"/><rect x="18" y="159" width="114" height="5" rx="2" fill="rgba(2,28,42,.09)"/><rect x="18" y="168" width="114" height="5" rx="2" fill="rgba(2,28,42,.09)"/><rect x="18" y="177" width="114" height="5" rx="2" fill="rgba(2,28,42,.09)"/><rect x="96" y="159" width="36" height="5" rx="2" fill="#E0952F"/></g>
+            </g>
+          </svg></span>
+        <span class="card c-ai"><svg viewBox="0 0 150 200" aria-hidden="true">
+            <rect width="150" height="200" fill="#071A26"/>
+            <rect x="10" y="10" width="46" height="13" rx="6.5" fill="#1A9AE4"/><text class="k-tt" x="33" y="19.6" text-anchor="middle" fill="#fff">CLAUDE</text>
+            <rect x="96" y="13" width="44" height="7" rx="3.5" fill="rgba(228,236,233,.12)"/>
+            <g class="k-st s0"><text class="k-pr" x="12" y="44">›</text><rect x="16" y="38" width="18" height="4" rx="2" fill="#8FD0FF"/><rect x="38" y="38" width="34" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="24" y="49" width="24" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="52" y="49" width="30" height="4" rx="2" fill="#F0B45E"/><rect x="16" y="60" width="12" height="4" rx="2" fill="#8FD0FF"/><rect x="32" y="60" width="20" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="56" y="60" width="26" height="4" rx="2" fill="#F0B45E"/><rect x="16" y="71" width="40" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="24" y="82" width="22" height="4" rx="2" fill="#8FD0FF"/><rect x="50" y="82" width="34" height="4" rx="2" fill="#F0B45E"/><rect x="16" y="93" width="28" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="48" y="93" width="22" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="16" y="104" width="16" height="4" rx="2" fill="#8FD0FF"/><rect x="36" y="104" width="30" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="70" y="104" width="20" height="4" rx="2" fill="#F0B45E"/><rect x="24" y="115" width="36" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="16" y="126" width="20" height="4" rx="2" fill="#8FD0FF"/><rect x="40" y="126" width="28" height="4" rx="2" fill="#F0B45E"/><rect x="16" y="137" width="26" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="46" y="137" width="30" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="24" y="148" width="14" height="4" rx="2" fill="#8FD0FF"/><rect x="42" y="148" width="24" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="16" y="159" width="38" height="4" rx="2" fill="#F0B45E"/><rect x="16" y="170" width="18" height="4" rx="2" fill="#8FD0FF"/><rect x="38" y="170" width="26" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="68" y="170" width="22" height="4" rx="2" fill="#F0B45E"/><rect x="24" y="181" width="30" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="16" y="192" width="22" height="4" rx="2" fill="#8FD0FF"/><rect x="42" y="192" width="18" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="16" y="203" width="30" height="4" rx="2" fill="#F0B45E"/><rect x="50" y="203" width="20" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect x="24" y="214" width="16" height="4" rx="2" fill="#8FD0FF"/><rect x="44" y="214" width="32" height="4" rx="2" fill="#F0B45E"/><rect x="16" y="225" width="34" height="4" rx="2" fill="rgba(228,236,233,.34)"/><rect class="k-cover" x="8" y="30" width="134" height="166" fill="#071A26"/></g>
+            <g class="k-st s1"><text class="k-hd" x="14" y="44">Audit</text><g class="k-au" style="--j:0"><rect x="18" y="54" width="70" height="5" rx="2.5" fill="rgba(228,236,233,.28)"/><path d="M120 56l3 3 6-6" fill="none" stroke="#5BD68F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="k-au" style="--j:1"><rect x="18" y="70" width="58" height="5" rx="2.5" fill="rgba(228,236,233,.28)"/><path d="M120 72l3 3 6-6" fill="none" stroke="#5BD68F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="k-au" style="--j:2"><rect x="18" y="86" width="80" height="5" rx="2.5" fill="rgba(228,236,233,.28)"/><path d="M120 88l3 3 6-6" fill="none" stroke="#5BD68F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="k-au" style="--j:3"><rect x="18" y="102" width="64" height="5" rx="2.5" fill="rgba(228,236,233,.28)"/><path d="M120 101l6 6m0-6-6 6" fill="none" stroke="#E0952F" stroke-width="2" stroke-linecap="round"/></g><g class="k-au" style="--j:4"><rect x="18" y="118" width="52" height="5" rx="2.5" fill="rgba(228,236,233,.28)"/><path d="M120 120l3 3 6-6" fill="none" stroke="#5BD68F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="k-au" style="--j:5"><rect x="18" y="134" width="74" height="5" rx="2.5" fill="rgba(228,236,233,.28)"/><path d="M120 136l3 3 6-6" fill="none" stroke="#5BD68F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text class="k-rs" x="14" y="164">98 run · 7 broken</text></g>
+            <g class="k-st s2"><rect x="10" y="34" width="130" height="152" rx="7" fill="#0C2636"/>
+              <g class="k-donut"><circle cx="75" cy="112" r="40" fill="none" stroke="#1A9AE4" stroke-width="16" stroke-dasharray="150 252" transform="rotate(-90 75 112)"/><circle cx="75" cy="112" r="40" fill="none" stroke="#8FD0FF" stroke-width="16" stroke-dasharray="64 252" stroke-dashoffset="-150" transform="rotate(-90 75 112)"/><circle cx="75" cy="112" r="40" fill="none" stroke="#F0B45E" stroke-width="16" stroke-dasharray="38 252" stroke-dashoffset="-214" transform="rotate(-90 75 112)"/></g></g>
+            <g class="k-st s3">
+              <rect class="k-pc" style="--j:0" x="10" y="32" width="62" height="6" rx="3" fill="rgba(228,236,233,.22)"/>
+              <g class="k-pc" style="--j:1"><rect x="10" y="44" width="40" height="26" rx="4" fill="#0C2636"/><rect x="16" y="50" width="18" height="3" rx="1.5" fill="rgba(228,236,233,.3)"/><rect x="16" y="57" width="20" height="7" rx="2" fill="#E4ECE9" opacity=".9"/></g><g class="k-pc" style="--j:2"><rect x="55" y="44" width="40" height="26" rx="4" fill="#0C2636"/><rect x="61" y="50" width="18" height="3" rx="1.5" fill="rgba(228,236,233,.3)"/><rect x="61" y="57" width="26" height="7" rx="2" fill="#E4ECE9" opacity=".9"/></g><g class="k-pc" style="--j:3"><rect x="100" y="44" width="40" height="26" rx="4" fill="#0C2636"/><rect x="106" y="50" width="18" height="3" rx="1.5" fill="rgba(228,236,233,.3)"/><rect x="106" y="57" width="16" height="7" rx="2" fill="#E4ECE9" opacity=".9"/></g>
+              <g class="k-pc" style="--j:4"><rect x="10" y="76" width="130" height="62" rx="4" fill="#0C2636"/><path d="M18 128V118L34 110L50 114L66 96L82 102L98 86L114 92L132 80V128Z" fill="rgba(143,208,255,.16)"/><path d="M18 118L34 110L50 114L66 96L82 102L98 86L114 92L132 80" fill="none" stroke="#8FD0FF" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+              <g class="k-pc" style="--j:5"><rect x="10" y="144" width="62" height="44" rx="4" fill="#0C2636"/><circle cx="41" cy="166" r="13" fill="none" stroke="#1A9AE4" stroke-width="7" stroke-dasharray="50 82" transform="rotate(-90 41 166)"/><circle cx="41" cy="166" r="13" fill="none" stroke="#F0B45E" stroke-width="7" stroke-dasharray="22 82" stroke-dashoffset="-50" transform="rotate(-90 41 166)"/></g>
+              <g class="k-pc" style="--j:6"><rect x="78" y="144" width="62" height="44" rx="4" fill="#0C2636"/><rect x="86" y="162" width="6" height="20" rx="1.5" fill="#1A9AE4"/><rect x="96" y="152" width="6" height="30" rx="1.5" fill="#8FD0FF"/><rect x="106" y="166" width="6" height="16" rx="1.5" fill="#1A9AE4"/><rect x="116" y="148" width="6" height="34" rx="1.5" fill="#8FD0FF"/><rect x="126" y="158" width="6" height="24" rx="1.5" fill="#1A9AE4"/></g>
+            </g>
+          </svg></span>
+        <span class="vsx">vs</span>
+      </span></span>
+      <span class="fact">Same Power BI model, two authors.</span>
+      <span class="nm">Me vs Claude<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
 
-    <!-- What comes out of the AI's point, typed (see membrane.js). Decorative, so hidden from screen readers. -->
-    <!-- Shown once the visitor is on the far side (see the gate in membrane.js). -->
-    <span class="cue" id="cue" aria-hidden="true"><i></i><i></i></span>
-    <p class="answer" id="answer" aria-hidden="true"><span class="t"><span class="x"></span><span class="c"></span></span></p>
-  </div>
+    <a class="mtile t-alp" data-k="a" href="#ai" data-open="sheet-alpina">
+      <span class="hd">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 18.4 8 12.6l1.6 2Z" fill="#2A4A70"/><path d="M20.4 18.4 16.2 13l-1.5 2Z" fill="#1E3A5C"/><path d="M12 4.6 19.2 18.4h-3.8L12 12.6 8.6 18.4H4.8Z" fill="#7FB4E6"/><path d="M12 4.6 19.2 18.4h-3.8L12 12.6Z" fill="#5E93CC"/><path d="m12 4.6 1.9 3.7-.95-.6-.95.9-.95-.9-.95.6Z" fill="#F2EFE8"/><circle cx="18.7" cy="7.2" r="1.7" fill="#FFD27F"/></svg>
+        <b>ALPINA</b><span class="sub">my custom-made personal assistant</span>
+        <span class="langs" aria-label="Speaks Portuguese, English and French"><i>PT</i><i>EN</i><i>FR</i></span>
+      </span>
+      <span class="gal"><svg viewBox="0 0 260 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <!-- Six spheres, as in her app: she is the centre; the planets are what each one looks after. Hollow planets
+             are planned. The energy runs from one sphere after another into her. -->
+        <g data-s="house" style="--i:0">
+          <path class="lk" stroke="var(--s-house)" d="M56 170L130 120"/>
+          <path class="flow" pathLength="1000" stroke="var(--s-house)" d="M56 170L130 120"/>
+          <path class="pl-ln" stroke="var(--s-house)" d="M56 170L22 150M56 170L30 200M56 170L64 212M56 170L92 196"/>
+          <circle class="pl" style="--k:0" fill="var(--s-house)" cx="22" cy="150" r="2.4"/><circle class="pl" style="--k:1" fill="var(--s-house)" cx="30" cy="200" r="2.4"/><circle class="pl" style="--k:2" fill="var(--s-house)" cx="64" cy="212" r="2.4"/><circle class="pl" style="--k:3" fill="var(--s-house)" cx="92" cy="196" r="2.4"/>
+          <circle class="halo" fill="var(--s-house)" cx="56" cy="170" r="13"/><circle class="sp" fill="var(--s-house)" cx="56" cy="170" r="5.5"/>
+          <text class="lb" x="56" y="157" text-anchor="middle">Home</text>
+        </g>
+        <g data-s="health" style="--i:1">
+          <path class="lk" stroke="var(--s-health)" d="M58 66L130 120"/>
+          <path class="flow" pathLength="1000" stroke="var(--s-health)" d="M58 66L130 120"/>
+          <path class="pl-ln" stroke="var(--s-health)" d="M58 66L22 50M58 66L24 92M58 66L70 30M58 66L96 52"/>
+          <circle class="pl" style="--k:4" fill="var(--s-health)" cx="22" cy="50" r="2.4"/><circle class="pl" style="--k:5" fill="var(--s-health)" cx="24" cy="92" r="2.4"/><circle class="pl" style="--k:6" fill="var(--s-health)" cx="70" cy="30" r="2.4"/><circle class="pl" style="--k:7" fill="var(--s-health)" cx="96" cy="52" r="2.4"/>
+          <circle class="halo" fill="var(--s-health)" cx="58" cy="66" r="13"/><circle class="sp" fill="var(--s-health)" cx="58" cy="66" r="5.5"/>
+          <text class="lb" x="58" y="84" text-anchor="middle">Health</text>
+        </g>
+        <g data-s="projects" style="--i:2">
+          <path class="lk" stroke="var(--s-projects)" d="M148 30L130 120"/>
+          <path class="flow" pathLength="1000" stroke="var(--s-projects)" d="M148 30L130 120"/>
+          <path class="pl-ln" stroke="var(--s-projects)" d="M148 30L124 10M148 30L176 12M148 30L182 44"/>
+          <circle class="pl" style="--k:8" fill="var(--s-projects)" cx="124" cy="10" r="2.4"/><circle class="pl" style="--k:9" fill="var(--s-projects)" cx="176" cy="12" r="2.4"/><circle class="pl" style="--k:10" fill="var(--s-projects)" cx="182" cy="44" r="2.4"/>
+          <circle class="halo" fill="var(--s-projects)" cx="148" cy="30" r="13"/><circle class="sp" fill="var(--s-projects)" cx="148" cy="30" r="5.5"/>
+          <text class="lb" x="148" y="51" text-anchor="middle">Projects</text>
+        </g>
+        <g data-s="finance" style="--i:3">
+          <path class="lk" stroke="var(--s-finance)" d="M226 92L130 120"/>
+          <path class="flow" pathLength="1000" stroke="var(--s-finance)" d="M226 92L130 120"/>
+          <path class="pl-ln" stroke="var(--s-finance)" d="M226 92L246 70"/>
+          <circle class="pl plan" style="--k:11" stroke="var(--s-finance)" cx="246" cy="70" r="2.4"/>
+          <circle class="halo" fill="var(--s-finance)" cx="226" cy="92" r="13"/><circle class="sp" fill="var(--s-finance)" cx="226" cy="92" r="5.5"/>
+          <text class="lb" x="226" y="113" text-anchor="middle">Finance</text>
+        </g>
+        <g data-s="personal" style="--i:4">
+          <path class="lk" stroke="var(--s-personal)" d="M204 190L130 120"/>
+          <path class="flow" pathLength="1000" stroke="var(--s-personal)" d="M204 190L130 120"/>
+          <path class="pl-ln" stroke="var(--s-personal)" d="M204 190L240 176M204 190L236 214M204 190L206 226M204 190L172 220"/>
+          <circle class="pl" style="--k:12" fill="var(--s-personal)" cx="240" cy="176" r="2.4"/><circle class="pl" style="--k:13" fill="var(--s-personal)" cx="236" cy="214" r="2.4"/><circle class="pl plan" style="--k:14" stroke="var(--s-personal)" cx="206" cy="226" r="2.4"/><circle class="pl plan" style="--k:15" stroke="var(--s-personal)" cx="172" cy="220" r="2.4"/>
+          <circle class="halo" fill="var(--s-personal)" cx="204" cy="190" r="13"/><circle class="sp" fill="var(--s-personal)" cx="204" cy="190" r="5.5"/>
+          <text class="lb" x="204" y="177" text-anchor="middle">Personal</text>
+        </g>
+        <g data-s="core">
+          <circle class="core-halo" cx="130" cy="120" r="20"/>
+          <circle class="sp core" cx="130" cy="120" r="7.5"/>
+          <text class="lb" x="130" y="144" text-anchor="middle">Alpina</text>
+        </g>
+      </svg></span>
+      <span class="agents"><span class="pt">Her agents at work</span><span class="ag-row">
+        <span class="ag" style="--i:0;--c:var(--s-house)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/><path d="M10.5 19.5v-5h3v5"/></svg><b>Home</b></span>
+        <span class="ag" style="--i:1;--c:var(--s-health)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20Z"/></svg><b>Health</b></span>
+        <span class="ag" style="--i:2;--c:var(--s-projects)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-1.7-1.2-1.6 1.2-1.7-1.2-1.7 1.2-1.6-1.2L7 20.5Z"/><path d="M9.5 8h5M9.5 11.5h5M9.5 15h3"/></svg><b>Receipts</b></span>
+        <span class="ag" style="--i:3;--c:var(--s-finance)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5C5 7.1 8.1 6 12 6s7 1.1 7 2.5-3.1 2.5-7 2.5-7-1.1-7-2.5Z"/><path d="M5 8.5V12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V8.5"/><path d="M5 12v3.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V12"/></svg><b>Finance</b></span>
+        <span class="ag" style="--i:4;--c:var(--s-personal)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h10M9 12h10M9 17.5h10"/><path d="M5 6.5h.5M5 12h.5M5 17.5h.5"/></svg><b>Lists</b></span>
+      </span></span>
+      <span class="fact">Her agents file my receipts, keep my finances in check on a local AI, run the family agenda and much more.</span>
+    </a>
+
+    <a class="mtile t-life" data-k="l" href="#ai" data-open="sheet-life">
+      <span class="art"><span class="phone" aria-hidden="true"><svg class="lhq" viewBox="0 0 200 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><radialGradient id="lhq-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3B5A2C" stop-opacity=".55"/><stop offset="1" stop-color="#16231B" stop-opacity="0"/></radialGradient></defs>
+          <rect width="200" height="410" fill="#0E1712"/>
+          <text class="l-k" x="16" y="36">MOVEMENT</text>
+          <text class="l-t" x="16" y="64">Today asks for</text>
+          <text class="l-t" x="16" y="86"><tspan class="l-g">push-ups</tspan>.</text>
+          <rect x="12" y="102" width="176" height="196" rx="18" fill="#16231B" stroke="rgba(181,227,106,.18)"/>
+          <rect x="22" y="112" width="44" height="16" rx="8" fill="#0E1712" stroke="rgba(237,234,226,.14)"/><text class="l-c" x="44" y="123" text-anchor="middle">FLOOR</text>
+          <ellipse cx="110" cy="218" rx="86" ry="52" fill="url(#lhq-glow)"/>
+          <rect x="41" y="242.8" width="138" height="5.8" rx="2.9" fill="#26332B"/><rect x="41" y="242.8" width="16" height="5.8" rx="2.9" fill="#F2C14E"/>
+          <ellipse cx="104" cy="244" rx="52" ry="3.2" fill="rgba(0,0,0,.4)"/>
+          <path class="pu-a" d="M146.8 227.8L129.7 232.1L144.5 241.6"/>
+          <g class="pu-b">
+            <rect x="50" y="237" width="12" height="5.6" rx="2.4" fill="#F2C14E"/>
+            <path class="pu-leg" d="M58 239.5L102 234.7"/>
+            <path class="pu-sh" d="M88 236.2L102 234.7"/>
+            <path class="pu-to" d="M101 234.8L146.8 227.8"/>
+            <circle cx="160.6" cy="220.9" r="6.9" fill="#D9A27A"/><path d="M154 218.4a7 7 0 0 1 12.6-3.2l-1.4 3.4Z" fill="#3A2A20"/>
+          </g>
+          <text class="l-s" x="16" y="322">Slowly. Full range.</text>
+          <rect x="12" y="334" width="176" height="34" rx="17" fill="#B5E36A"/><text class="l-b" x="100" y="355.5" text-anchor="middle">Start the set</text>
+          <rect x="20" y="382" width="160" height="22" rx="11" fill="#16231B"/><circle cx="52" cy="393" r="3" fill="rgba(237,234,226,.4)"/><rect x="82" y="387" width="36" height="12" rx="6" fill="#2A3A2E"/><circle cx="100" cy="393" r="3" fill="#B5E36A"/><circle cx="148" cy="393" r="3" fill="rgba(237,234,226,.4)"/>
+        </svg></span></span>
+      <span class="fact">Six AI specialists plan my training and recovery. Another agent logs what I eat from photos of my plate.</span>
+      <span class="nm">Life HQ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="mtile t-team" data-k="t" href="#leadership">
+      <span class="art"><svg class="vz-team port" viewBox="0 0 120 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g transform="translate(60 58)"><g class="lead"><circle cy="-21" r="12"/><path d="M-21 19c0-13 9-20 21-20s21 7 21 20"/></g></g>
+        <g transform="translate(38 122)"><g class="p" style="--k:0"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+        <g transform="translate(82 122)"><g class="p" style="--k:1"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+        <g transform="translate(38 170)"><g class="p" style="--k:2"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+        <g transform="translate(82 170)"><g class="p" style="--k:3"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+        <g transform="translate(38 218)"><g class="p" style="--k:4"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+        <g transform="translate(82 218)"><g class="p" style="--k:5"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+      </svg><svg class="vz-team land" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g transform="translate(50 78)"><g class="lead"><circle cy="-21" r="12"/><path d="M-21 19c0-13 9-20 21-20s21 7 21 20"/></g></g>
+        <g transform="translate(118 50)"><g class="p" style="--k:0"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+        <g transform="translate(160 50)"><g class="p" style="--k:1"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+        <g transform="translate(202 50)"><g class="p" style="--k:2"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+        <g transform="translate(118 100)"><g class="p" style="--k:3"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+        <g transform="translate(160 100)"><g class="p" style="--k:4"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+        <g transform="translate(202 100)"><g class="p" style="--k:5"><circle cy="-12" r="7.5"/><path d="M-13 13c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5"/></g></g>
+      </svg></span>
+      <span class="fact">Six BI developers. I lead the team.</span>
+      <span class="nm">My team<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="mtile t-bot" data-k="b" href="#ai" data-open="sheet-bot">
+      <span class="art"><svg class="vz-trade wide" viewBox="0 0 600 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path class="grid" d="M10 110h580M10 75h580M10 40h580"/>
+        <path class="pr" d="M10 92L40 80L70 86L100 66L130 74L160 54L190 62L220 42L250 54L280 36L310 48L340 32L370 44L400 28L430 40L460 24L490 36L520 22L550 32L590 22"/>
+        <path class="run" pathLength="1000" d="M10 92L40 80L70 86L100 66L130 74L160 54L190 62L220 42L250 54L280 36L310 48L340 32L370 44L400 28L430 40L460 24L490 36L520 22L550 32L590 22"/>
+        <path class="mk buy" style="--k:0" d="M64 106h12l-6-9z"/><path class="mk sell" style="--k:1" d="M154 34h12l-6 9z"/><path class="mk buy" style="--k:2" d="M244 74h12l-6-9z"/><path class="mk sell" style="--k:3" d="M334 12h12l-6 9z"/><path class="mk buy" style="--k:4" d="M424 60h12l-6-9z"/><path class="mk sell" style="--k:5" d="M514 2h12l-6 9z"/>
+      </svg><svg class="vz-trade sq" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path class="grid" d="M20 150h280M20 110h280M20 70h280M20 30h280"/>
+        <path class="pr" d="M20 122L48 106L72 114L100 86L126 98L152 68L178 82L206 54L232 72L262 46L300 60"/>
+        <path class="run" pathLength="1000" d="M20 122L48 106L72 114L100 86L126 98L152 68L178 82L206 54L232 72L262 46L300 60"/>
+        <path class="mk buy" style="--k:0" d="M65 138h14l-7-11z"/>
+        <path class="mk sell" style="--k:1" d="M145 44h14l-7 11z"/>
+        <path class="mk buy" style="--k:2" d="M171 106h14l-7-11z"/>
+        <path class="mk sell" style="--k:3" d="M255 22h14l-7 11z"/>
+      </svg></span>
+      <span class="fact">It reads the market news and trades on its own.</span>
+      <span class="nm">AI Trading Bot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+  </nav>
+
+  <svg class="beam" aria-hidden="true"><path class="bh" pathLength="1" d="M0 0"/><path class="bc" pathLength="1" d="M0 0"/></svg>
 </section>
+<div class="hz-door" aria-hidden="true"><p class="dk"></p><p class="dt"></p></div>
 
-<script>
-  import '../scripts/membrane.js';
+<script is:inline>
+(function () {
+  var d = document.documentElement, hero = document.querySelector('.hero'), mo = hero.querySelector('.mosaic'), zoom = document.querySelector('.hz-zoom');
+  var tiles = [].slice.call(mo.querySelectorAll('.mtile')), art = mo.querySelector('.t-dash .art');
+  var alp = mo.querySelector('.t-alp'), core = alp.querySelector('.gal .core'), beam = hero.querySelector('.beam');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var intro = d.classList.contains('hz-intro');
+  var store = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
+  if (intro) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    scrollTo(0, 0);
+    zoom.innerHTML = '<div class="sheet">' + art.innerHTML + '</div><div class="punch"><b style="--p:0"><svg class="lg" viewBox="1.96 2 28 28" aria-hidden="true"><g transform="translate(2 2)"><rect width="9.333" height="28" x="15.13" fill="url(#pbiA)" rx="1.167"/><rect width="9.334" height="21" x="9.296" y="7" fill="url(#pbiG)" rx="1.167"/><rect width="9.333" height="14" x="3.463" y="14" fill="url(#pbiH)" rx="1.167"/></g><defs><linearGradient id="pbiA" x1="13.575" x2="25.892" y1="0" y2="26.088" gradientUnits="userSpaceOnUse"><stop stop-color="#e6ad10"/><stop offset="1" stop-color="#c87e0e"/></linearGradient><linearGradient id="pbiG" x1="9.296" x2="19.648" y1="7" y2="27.075" gradientUnits="userSpaceOnUse"><stop stop-color="#f6d751"/><stop offset="1" stop-color="#e6ad10"/></linearGradient><linearGradient id="pbiH" x1="3.462" x2="9.184" y1="14" y2="27.556" gradientUnits="userSpaceOnUse"><stop stop-color="#f9e589"/><stop offset="1" stop-color="#f6d751"/></linearGradient></defs></svg><span>Power BI</span></b><b style="--p:1"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#761A1C"/><path d="M12.8 32.6V26.26A2.6 2.6 0 0 1 15.4 23.66H20.27V15.4A2.6 2.6 0 0 1 22.87 12.8H25.13A2.6 2.6 0 0 1 27.73 15.4V18.23H32.6A2.6 2.6 0 0 1 35.2 20.83V32.6A2.6 2.6 0 0 1 32.6 35.2H15.4A2.6 2.6 0 0 1 12.8 32.6ZM20.27 23.66V35.2M27.73 18.23V35.2" fill="none" stroke="#F7A7A7" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Claude Data</span></b><b style="--p:2"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF3621" d="M.95 14.184L12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z"/></svg><span>Databricks</span></b></div>';
+  }
+  // Each tile's name for screen readers is its name and its line together.
+  tiles.forEach(function (t) {
+    var n = t.querySelector('.nm'), f = t.querySelector('.fact');
+    t.setAttribute('aria-label', (t === alp ? 'Alpina, my custom-made personal assistant. ' : (n ? n.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim() + '. ' : '')) + (f ? f.textContent : ''));
+  });
+
+  // Measured once, not animated: where the opening lands, the spark's path from the dashboard to Alpina, and how
+  // far each tile is from her (the wave's order). Measured with no focus, so the grid is at rest.
+  function measure() {
+    var r = art.getBoundingClientRect(), h = hero.getBoundingClientRect(), c = core.getBoundingClientRect();
+    zoom.style.setProperty('--x', r.left + 'px'); zoom.style.setProperty('--y', r.top + 'px');
+    zoom.style.setProperty('--w', r.width + 'px'); zoom.style.setProperty('--h', r.height + 'px');
+    var x0 = r.left + r.width / 2 - h.left, y0 = r.top + r.height / 2 - h.top, x1 = c.left + c.width / 2 - h.left, y1 = c.top + c.height / 2 - h.top;
+    var p = 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'Q' + ((x0 + x1) / 2 + (y1 - y0) * .25).toFixed(1) + ' ' + ((y0 + y1) / 2 - (x1 - x0) * .25).toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1);
+    [].forEach.call(beam.querySelectorAll('path'), function (e) { e.setAttribute('d', p); });
+    var a = alp.getBoundingClientRect(), cx = a.left + a.width / 2, cy = a.top + a.height / 2, u = r.width + 12;
+    tiles.forEach(function (t) {
+      if (t === alp) { t.style.setProperty('--r', 0); return; }
+      var b = t.getBoundingClientRect();
+      t.style.setProperty('--r', (.6 + Math.hypot(b.left + b.width / 2 - cx, b.top + b.height / 2 - cy) / u).toFixed(2));
+    });
+  }
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!mo.hasAttribute('data-focus')) measure(); });
+
+  // The focus: one tile at a time gets the room. The grid moves in CSS; this only says which tile.
+  function focus(t) {
+    tiles.forEach(function (x) { x.classList.toggle('f', x === t); });
+    if (t) mo.setAttribute('data-focus', t.getAttribute('data-k')); else mo.removeAttribute('data-focus');
+  }
+  // With no pointer, the room goes round: Alpina first, then the others, the dashboard last. Each tile stays long
+  // enough to be read (longer for the two with the most to see); once the visitor has chosen a tile by hand, the
+  // round waits longer before it starts again and goes slower. It only goes round while the hero is on screen.
+  var seq = ['a', 'm', 't', 'l', 'b', 'd'], si = -1, timer = 0, over = false, chose = false, seen = true;
+  var stay = { a: 10000, m: 10000 }, STAY = 8000, SLOW = 1.8, RESUME = 25000;
+  function step() {
+    if (over || !seen) return;
+    si = (si + 1) % seq.length;
+    var k = seq[si];
+    focus(mo.querySelector('[data-k="' + k + '"]'));
+    timer = setTimeout(step, (stay[k] || STAY) * (chose ? SLOW : 1));
+  }
+  function tour(ms) { if (reduced) return; clearTimeout(timer); timer = setTimeout(step, ms); }
+
+  var settled = false;
+  function settle() {
+    if (settled) return; settled = true;
+    d.classList.add('hz-landed', 'hz-settled'); d.classList.remove('hz-intro'); tour(1200);
+  }
+  if (intro) {
+    zoom.addEventListener('animationend', function (e) { if (e.target === zoom && e.animationName === 'hz-pull') d.classList.add('hz-landed'); });
+    var evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    var skip = function () { off(); settle(); };
+    var off = function () { evs.forEach(function (n) { removeEventListener(n, skip, true); }); };
+    evs.forEach(function (n) { addEventListener(n, skip, { capture: true, passive: true }); });
+    // The clock starts on the first painted frame. A view that paints no frames gets the hero without the opening.
+    var started = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (started || settled) return;
+      started = true; d.classList.add('hz-run'); store('hz-seen', '1');
+      setTimeout(function () { off(); settle(); }, 4950);
+    }); });
+    setTimeout(function () { if (!started) { off(); settle(); } }, 1500);
+  } else setTimeout(settle, 1300);
+
+  // A click (or a tap) on a tile gives it the room; a click on the tile that has the room goes through. The round
+  // waits while the mouse is over the mosaic, and after a choice by hand it waits longer and goes slower. A keyboard
+  // focus gives the room too, and Enter goes through.
+  var door = document.querySelector('.hz-door'), going = false, hov = null;
+  var openHint = '<span class="open" aria-hidden="true"><i class="dot"></i><span class="t-mouse">Click to open</span><span class="t-touch">Tap to open</span>'
+    + '<svg viewBox="0 0 24 24"><path class="c c1" d="M4 9V4h5"/><path class="c c2" d="M15 4h5v5"/><path class="c c3" d="M20 15v5h-5"/><path class="c c4" d="M9 20H4v-5"/></svg></span>';
+  tiles.forEach(function (t) {
+    t.insertAdjacentHTML('beforeend', openHint);
+    t.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!settled || going) return;
+      if (t.classList.contains('f')) { through(t); return; }
+      chose = true; focus(t); clearTimeout(timer); if (!over) tour(RESUME);
+    });
+    // Only a keyboard focus: a mouse click also focuses the link, and that must not count as the first click.
+    t.addEventListener('focus', function () { if (settled && t.matches(':focus-visible') && !t.classList.contains('f')) { chose = true; focus(t); clearTimeout(timer); tour(RESUME); } });
+    t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hov = t; });
+    t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && hov === t) hov = null; });
+  });
+  mo.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; over = true; clearTimeout(timer); });
+  mo.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; over = false; tour(chose ? RESUME : 2500); });
+
+  // The round sleeps while the hero is off screen, and starts again (a little later) when it comes back.
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    seen = es[es.length - 1].isIntersecting;
+    if (!seen) clearTimeout(timer); else if (settled && !over && !going) tour(1500);
+  }).observe(hero);
+
+  // The colour a chapter is painted in: its own, or the page's under it.
+  function paint(el) {
+    for (; el && el.nodeType === 1; el = el.parentElement) {
+      var c = getComputedStyle(el);
+      if (c.backgroundImage && c.backgroundImage !== 'none') return c.backgroundImage;
+      if (c.backgroundColor && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(c.backgroundColor)) return c.backgroundColor;
+    }
+    return '#021C2A';
+  }
+  // Going through: the door starts as the tile, in the colour of the chapter it leads to, grows to the whole screen
+  // with the chapter's name and title, the page lands on the chapter underneath, and the door fades away over it.
+  // A tile with a project behind it then opens that project's sheet, as its card in the chapter would.
+  function through(t) {
+    var id = t.getAttribute('href').slice(1), sec = document.getElementById(id);
+    if (!sec) return;
+    going = true; clearTimeout(timer);
+    var r = t.getBoundingClientRect(), name = sec.querySelector('.ent-n'), h2 = sec.querySelector('h2');
+    door.style.setProperty('--x', r.left + 'px'); door.style.setProperty('--y', r.top + 'px');
+    door.style.setProperty('--w', r.width + 'px'); door.style.setProperty('--h', r.height + 'px');
+    door.style.setProperty('--dbg', paint(sec)); door.style.setProperty('--dfg', getComputedStyle(sec).color);
+    door.querySelector('.dk').textContent = name ? name.textContent.trim() : '';
+    door.querySelector('.dt').textContent = h2 ? h2.textContent.replace(/\s+/g, ' ').trim() : '';
+    door.className = 'hz-door go';
+    setTimeout(function () {
+      sec.scrollIntoView({ block: 'start', behavior: 'instant' });
+      history.replaceState(null, '', '#' + id);
+      door.className = 'hz-door out';
+      var sh = t.getAttribute('data-open'), card = sh && document.querySelector('#work [data-sheet="' + sh + '"]');
+      // The card takes the focus first, so that closing the sheet brings the visitor back to it, not to the hero.
+      if (card) setTimeout(function () { try { card.focus({ preventScroll: true }); } catch (e) {} card.click(); }, reduced ? 0 : 160);
+      setTimeout(function () { door.className = 'hz-door'; going = false; }, reduced ? 0 : 480);
+    }, reduced ? 0 : 680);
+  }
+  // Back from another page, the browser may bring this one back as it was left: with the door still over it.
+  addEventListener('pageshow', function (e) { if (e.persisted) { door.className = 'hz-door'; going = false; } });
+
+  // ---------- The visit, live ----------
+  // How long the visitor has been on the site, how long each tile has had their attention (the room, or the mouse
+  // over it), which tiles they have seen, and how much they have moved, clicked or scrolled in the last minute.
+  // Kept for this visit only, in this browser (sessionStorage); nothing is sent anywhere.
+  var NAMES = { a: 'Alpina', m: 'Me vs Claude', t: 'My team', l: 'Life HQ', b: 'Trading bot', d: 'This report' };
+  var KEYS = ['a', 'm', 't', 'l', 'b', 'd'];
+  var v = null; try { v = JSON.parse(store('hz-visit') || 'null'); } catch (e) {}
+  if (!v || typeof v.s !== 'number' || !v.a) v = { s: Date.now(), a: {} };
+  KEYS.forEach(function (k) { v.a[k] = +v.a[k] || 0; });
+  var save = function () { store('hz-visit', JSON.stringify(v)); };
+  save();
+  var BUCKETS = 30, BUCKET = 2000, act = [], cur = 0, lastMove = 0;
+  for (var i = 0; i < BUCKETS; i++) act.push(0);
+  var tick = function (e) {
+    // A moving mouse counts once every tenth of a second, so that one sweep is not a hundred actions.
+    if (e && e.type === 'pointermove') { if (e.timeStamp - lastMove < 100) return; lastMove = e.timeStamp; }
+    cur++;
+  };
+  ['pointermove', 'pointerdown', 'wheel', 'keydown', 'scroll'].forEach(function (n) { addEventListener(n, tick, { passive: true }); });
+  var heroSeen = true, last = Date.now();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { heroSeen = es[es.length - 1].intersectionRatio > .25; }, { threshold: [0, .25, .5] }).observe(mo);
+  var svgs = function () { return document.querySelectorAll('svg.vis'); };
+  var fit = function (el, size, max) {
+    el.style.fontSize = size + 'px';
+    try { var w = el.getComputedTextLength(); if (w > max) el.style.fontSize = (size * max / w).toFixed(1) + 'px'; } catch (e) {}
+  };
+  function draw() {
+    var secs = Math.max(0, Math.floor((Date.now() - v.s) / 1000)), val, lab;
+    if (secs < 60) { val = String(secs); lab = 'SECONDS HERE'; }
+    else if (secs < 3600) { val = Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2); lab = 'MINUTES HERE'; }
+    else { val = Math.floor(secs / 3600) + 'h' + ('0' + Math.floor(secs % 3600 / 60)).slice(-2); lab = 'HOURS HERE'; }
+    var max = 0, top = null, nseen = 0;
+    KEYS.forEach(function (k) { if (v.a[k] > max) { max = v.a[k]; top = k; } if (v.a[k] >= 1000) nseen++; });
+    var on = hov ? hov.getAttribute('data-k') : mo.getAttribute('data-focus');
+    [].forEach.call(svgs(), function (s) {
+      s.querySelector('[data-v="time"]').textContent = val;
+      s.querySelector('[data-l="time"]').textContent = lab;
+      s.querySelector('[data-v="seen"]').textContent = nseen + '/6';
+      s.querySelector('.pgf').style.setProperty('--p', (nseen / 6).toFixed(3));
+      var mt = s.querySelector('[data-v="most"]');
+      mt.textContent = max >= 1000 ? NAMES[top] : '—';
+      fit(mt, 20, 88);
+      KEYS.forEach(function (k) {
+        var b = s.querySelector('.bv[data-b="' + k + '"]');
+        b.style.setProperty('--v', (max ? Math.max(.04, v.a[k] / max) : .04).toFixed(3));
+        b.classList.toggle('on', k === on);
+      });
+    });
+  }
+  function line() {
+    var peak = Math.max(6, Math.max.apply(null, act)), pts = act.map(function (n, i) {
+      return [32 + i * 212 / (BUCKETS - 1), 262 - n / peak * 96];
+    });
+    var dl = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+    [].forEach.call(svgs(), function (s) {
+      s.querySelector('.ln').setAttribute('d', dl);
+      s.querySelector('.ar').setAttribute('d', dl + 'V262H32Z');
+      var nw = s.querySelector('.nw'), p = pts[pts.length - 1];
+      nw.setAttribute('cx', p[0].toFixed(1)); nw.setAttribute('cy', p[1].toFixed(1));
+    });
+  }
+  var n = 0;
+  setInterval(function () {
+    var now = Date.now(), dt = Math.min(2000, now - last);
+    last = now;
+    if (document.visibilityState === 'visible' && heroSeen && settled) {
+      var k = hov ? hov.getAttribute('data-k') : mo.getAttribute('data-focus');
+      if (k && k in v.a) v.a[k] += dt;
+    }
+    if (++n % 2 === 0) { act.shift(); act.push(cur); cur = 0; line(); }
+    if (n % 5 === 0) save();
+    draw();
+  }, 1000);
+  addEventListener('pagehide', save);
+  draw(); line();
+})();
 </script>

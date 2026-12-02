@@ -56,7 +56,7 @@ if (!reduced && fine) {
 }
 
 // ---------- the wall behind the page: it shows where the visitor points ----------
-// Each section carries the hero's fine lines behind its content, hidden. A mouse lights them round itself; a finger
+// Each section carries fine lines behind its content, hidden. A mouse lights them round itself; a finger
 // lights them where it lands, for a moment. Only the place of the light is set here; the rest is CSS.
 if (!reduced) {
   let lit = null, out = 0;
@@ -74,44 +74,8 @@ if (!reduced) {
   });
 }
 
-// ---------- leadership: the formation follows the pointer ----------
-// The one in front flies just ahead of the pointer; the others keep their places behind it, turned the same way, and
-// each takes a little longer to get there than the one before (the timing is in the CSS). Left alone, they go home.
-const aro = document.querySelector('#work .aro');
-if (aro && !reduced) {
-  const sec = aro.closest('section'), birds = $$('.arw', aro);
-  const at = birds.map(b => [parseFloat(b.style.getPropertyValue('--hx')), parseFloat(b.style.getPropertyValue('--hy'))]);
-  let hd = 0, from = null, stamp = -1e9, rest = 0;
-  const follow = e => {
-    if (!aro.classList.contains('drawn') || e.timeStamp - stamp < 40) return;
-    stamp = e.timeStamp;
-    const box = aro.getBoundingClientRect(), s = sec.getBoundingClientRect();
-    const x = clamp(e.clientX, s.left + 24, s.right - 24), y = clamp(e.clientY, s.top + 24, s.bottom - 24);
-    if (!from) from = [x, y];
-    const dx = x - from[0], dy = y - from[1];
-    // The heading turns the short way round, and only once the pointer has really moved.
-    if (dx * dx + dy * dy > 196) { hd += (((Math.atan2(dy, dx) * 180 / Math.PI + 90 - hd) % 360) + 540) % 360 - 180; from = [x, y]; }
-    const r = hd * Math.PI / 180, c = Math.cos(r), n = Math.sin(r);
-    const lx = x - box.left + n * 34, ly = y - box.top - c * 34;
-    birds.forEach((b, i) => {
-      const ox = at[i][0] - at[0][0], oy = at[i][1] - at[0][1];
-      b.style.setProperty('--px', `${(lx + ox * c - oy * n).toFixed(1)}px`);
-      b.style.setProperty('--py', `${(ly + ox * n + oy * c).toFixed(1)}px`);
-      b.style.setProperty('--pr', `${hd.toFixed(1)}deg`);
-    });
-    aro.classList.add('chase');
-  };
-  const goHome = () => {
-    from = null;
-    hd = Math.round(hd / 360) * 360;
-    birds.forEach(b => { b.style.removeProperty('--px'); b.style.removeProperty('--py'); b.style.setProperty('--pr', `${hd}deg`); });
-    clearTimeout(rest);
-    rest = setTimeout(() => aro.classList.remove('chase'), 1500);
-  };
-  sec.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { clearTimeout(rest); follow(e); } });
-  sec.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') goHome(); });
-  sec.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { stamp = -1e9; follow(e); clearTimeout(rest); rest = setTimeout(goHome, 2600); } });
-}
+// (The formation of arrowheads that followed the pointer left with the old hero, on 2 December 2026: the
+// Leadership drawing is now the team from the hero, and it hops by itself; see .sig-team in after.css.)
 
 // ---------- things that start when they are seen ----------
 const countUp = el => {

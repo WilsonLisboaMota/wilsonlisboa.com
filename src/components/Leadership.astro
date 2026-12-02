@@ -1,39 +1,27 @@
 ---
-// Leadership, on its own colour. The hero's formation, in the hero's own strokes: seven arrowheads that fall in behind
-// one, then follow the pointer as one (see the flock in after.js). Below, what colleagues say: four cards in one row
-// (two by two on a tablet); each opens the longer excerpt.
+// Leadership, on its own colour. The chapter's drawing is the team from the hero's "My team" tile (2 December 2026):
+// me in front, six BI developers behind, in the chapter's own strokes. It replaced the old hero's formation of
+// arrowheads, which no longer appears anywhere. Once drawn, a hop passes through the team, from me to the last.
+// Below, what colleagues say: four cards in one row (two by two on a tablet); each opens the longer excerpt.
 import { quotes } from '../data/site';
 import Icon from './Icon.astro';
 import Title from './Title.astro';
 
-// Where each arrowhead rests, as in the hero seen from the far side: one in front at the top, six behind in two wings.
-// They start scattered, each pointing its own way. Positions are in pixels inside the formation's box (204 by 124).
-let seed = 19;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const home: [number, number][] = [[102, 12]];
-for (let k = 1; k <= 3; k++) { home.push([102 - 30 * k, 12 + 32 * k]); home.push([102 + 30 * k, 12 + 32 * k]); }
-const birds = home.map(([x, y], i) => ({
-  x, y,
-  x0: Math.round(10 + rnd() * 184), y0: Math.round(6 + rnd() * 108), r0: Math.round(rnd() * 300 - 150),
-  dl: (i ? 0.2 + rnd() * 0.6 : 0).toFixed(2),
-}));
+// The same places as on the tile, lying down: me on the left, the six in two rows of three.
+// A head and shoulders, as the tile draws them: the lead with a head of 12 and shoulders 21 wide, the others 7.5 and 13.
+const lead = (x: number, y: number) => `M${x - 12} ${y - 21}a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M${x - 21} ${y + 19}c0-13 9-20 21-20s21 7 21 20`;
+const dev = (x: number, y: number) => `M${x - 7.5} ${y - 12}a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0M${x - 13} ${y + 13}c0-8 5.5-12.5 13-12.5s13 4.5 13 12.5`;
+const six = [[118, 50], [160, 50], [202, 50], [118, 100], [160, 100], [202, 100]];
+let sig = `<g class="hop lead" style="--k:0"><path class="hv" d="${lead(50, 78)}" style="--dl:0s"/></g>`;
+six.forEach(([x, y], i) => { sig += `<g class="hop" style="--k:${i + 1}"><path d="${dev(x, y)}" style="--dl:${(0.25 + i * 0.09).toFixed(2)}s"/></g>`; });
+
 const initials = (n: string) => { const p = n.split(' '); return p[0][0] + p[p.length - 1][0]; };
 ---
 <section class="sx blue" id="leadership" data-sec data-glow aria-labelledby="ld-t">
   <div class="glow" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#wl-blue)" /></svg></div>
   <div class="w">
     <div class="hd">
-      <div class="ent">
-      <div class="aro" aria-hidden="true">
-        <div class="fly">
-          {birds.map((b, i) => (
-            <svg class:list={['arw', { lead: i === 0 }]} viewBox="-14 -4 28 26" style={`--hx:${b.x}px;--hy:${b.y}px;--x0:${b.x0}px;--y0:${b.y0}px;--r0:${b.r0}deg;--dl:${b.dl}s;--i:${i}`}>
-              <path class="o" d="M-11 15 0 0 11 15" /><path class="n" d="M-6 8.2 0 0 6 8.2" /><circle r="2" />
-            </svg>
-          ))}
-        </div>
-      </div>
-      <p class="ent-n">Leadership</p></div>
+      <div class="ent"><svg class="sig sig-team" viewBox="0 0 240 120" aria-hidden="true" set:html={sig}></svg><p class="ent-n">Leadership</p></div>
       <Title id="ld-t" a="From analyst in 2019" b="to AI-empowered manager." />
     </div>
 

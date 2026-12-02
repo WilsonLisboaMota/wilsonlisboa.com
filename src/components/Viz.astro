@@ -3,7 +3,7 @@
 // All of them move with CSS only, and only while their card is on screen (see .live in after.css). Pointed at
 // (or, on a phone, in the middle of the screen) each one does its own thing faster: see "play" in after.css.
 // They are illustrations. The terminal's lines are the real audit of 17 October 2026.
-interface Props { kind: 'radar' | 'orbit' | 'stack' | 'seal' | 'house' | 'flow' | 'trade' | 'term' }
+interface Props { kind: 'radar' | 'orbit' | 'stack' | 'seal' | 'house' | 'flow' | 'trade' | 'term' | 'agents' }
 const { kind } = Astro.props;
 
 const f = (v: number) => v.toFixed(1);
@@ -16,6 +16,14 @@ const priceD = price.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join('');
 const trades = [{ x: 72, y: 114, buy: true }, { x: 152, y: 68, buy: false }, { x: 178, y: 82, buy: true }, { x: 262, y: 46, buy: false }];
 // Where the money goes: one stream in, four out, each as wide as its share.
 const outs = [{ y: 34, w: 15 }, { y: 78, w: 10 }, { y: 114, w: 6 }, { y: 144, w: 3.5 }];
+// Alpina's agents, the same row as on her tile in the hero: each lights in its sphere's colour, one after another.
+const agents = [
+  { c: '#5AA8F5', n: 'Home', d: ['M4 11.5 12 4.5l8 7', 'M6.5 10v9.5h11V10', 'M10.5 19.5v-5h3v5'] },
+  { c: '#5BD68F', n: 'Health', d: ['M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20Z'] },
+  { c: '#F0896B', n: 'Receipts', d: ['M7 3.5h10v17l-1.7-1.2-1.6 1.2-1.7-1.2-1.7 1.2-1.6-1.2L7 20.5Z', 'M9.5 8h5M9.5 11.5h5M9.5 15h3'] },
+  { c: '#F4C15A', n: 'Finance', d: ['M5 8.5C5 7.1 8.1 6 12 6s7 1.1 7 2.5-3.1 2.5-7 2.5-7-1.1-7-2.5Z', 'M5 8.5V12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V8.5', 'M5 12v3.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V12'] },
+  { c: '#B68CF0', n: 'Lists', d: ['M9 6.5h10M9 12h10M9 17.5h10', 'M5 6.5h.5M5 12h.5M5 17.5h.5'] },
+];
 ---
 {kind === 'radar' && (
   <svg class="vz vz-radar" viewBox="0 0 320 180" aria-hidden="true">
@@ -88,6 +96,17 @@ const outs = [{ y: 34, w: 15 }, { y: 78, w: 10 }, { y: 114, w: 6 }, { y: 144, w:
     <path class="run" pathLength="1000" d={priceD} />
     {trades.map((m, k) => <path class:list={['mk', m.buy ? 'buy' : 'sell']} d={m.buy ? `M${m.x - 7} ${m.y + 24}h14l-7-11z` : `M${m.x - 7} ${m.y - 24}h14l-7 11z`} style={`--k:${k}`} />)}
     <text class="t" x="300" y="170" text-anchor="end">paper money</text>
+  </svg>
+)}
+{kind === 'agents' && (
+  <svg class="vz vz-agents" viewBox="-30 -6 380 192" aria-hidden="true">
+    {agents.map((a, i) => (
+      <g class="ag" style={`--i:${i};--c:${a.c}`} transform={`translate(${12 + i * 61} 50)`}>
+        <rect width="52" height="76" rx="12" />
+        <g transform="translate(14 14)">{a.d.map(p => <path d={p} />)}</g>
+        <text x="26" y="62" text-anchor="middle">{a.n}</text>
+      </g>
+    ))}
   </svg>
 )}
 {kind === 'term' && (

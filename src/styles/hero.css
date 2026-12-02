@@ -1,94 +1,412 @@
-/* The hero. Loaded only by pages that include the Hero component. */
-/* ---------- hero: the stage stays put while the scroll carries the visitor through the membrane ---------- */
-/* 260 for the crossing, and 70 more that stay on the far side (DWELL in membrane.js). */
-.hero{position:relative;height:330vh;height:330svh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
-/* Held on the far side: the page tries to move, and springs back. */
-.stage.tug{animation:tug .62s cubic-bezier(.3,.6,.3,1)}
-@keyframes tug{0%{transform:none}32%{transform:translateY(-34px)}64%{transform:translateY(8px)}100%{transform:none}}
-html.held{overflow:hidden}
-html.held body{touch-action:none}
-/* When the far side lets go: two small arrows say there is more below. */
-.cue{position:absolute;z-index:4;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:20px;height:26px;margin-left:-10px;opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
-.cue.on{opacity:1}
-.cue i{position:absolute;left:3px;top:0;width:13px;height:13px;border:solid var(--mist);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);animation:cue 1.8s ease-in-out infinite}
-.cue i + i{top:9px;animation-delay:.2s}
-@keyframes cue{0%,100%{opacity:.2;translate:0 -3px}50%{opacity:.95;translate:0 3px}}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;-webkit-tap-highlight-color:transparent;cursor:crosshair}
-/* What the far side draws in 2D over the scene: LEADER, the AI's lit mesh, BI's packets (see membrane.js). */
-#fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-
-.top{position:absolute;inset:0 0 auto 0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gutter) 0;pointer-events:none}
-.top a{pointer-events:auto}
-.top .name{display:flex;flex-direction:column;gap:1px;font-size:15px;letter-spacing:-.005em;text-decoration:none;padding:6px 0}
-.top .name b{font-weight:600}
-.top .name span{font-size:12.5px;line-height:1.3;color:var(--mist-70)}
-
-.copy{position:absolute;z-index:2;left:var(--gutter);bottom:var(--base);width:calc(100% - 2*var(--gutter));max-width:1040px;pointer-events:none;will-change:opacity,transform}
-.copy a{pointer-events:auto}
-.kicker{margin:0 0 18px;color:var(--mist-45)}
-h1{margin:0;font-size:clamp(52px,9.4vw,164px);line-height:.86;font-weight:620;font-stretch:112%;letter-spacing:-.042em;text-shadow:0 0 42px rgba(2,28,42,.7)}
-h1 span{display:block}
-h1 .dot{display:inline;color:var(--signal)}
-.under{display:flex;flex-wrap:wrap;align-items:center;gap:18px 36px;margin-top:clamp(20px,3.2vh,34px)}
-.lede{margin:0;font-size:clamp(17px,1.45vw,21px);line-height:1.35;color:var(--mist-70);max-width:33ch;text-shadow:0 0 24px rgba(2,28,42,.9)}
-.cta{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px 0 22px;background:var(--mist);color:var(--deep);text-decoration:none;font-weight:600;font-size:15px;border-radius:3px;transition:background-color .25s var(--ease)}
-.cta:hover{background:#fff}
-/* The button invites across: its arrow leans towards the wall, and a ring leaves it now and then, like the CV's. */
-.cta{position:relative}
-.cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:cta-go 1.9s var(--ease) infinite}
-.cta::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 1.5px #8FD0FF;opacity:0;pointer-events:none;animation:cta-ring 4.6s ease-out 1.5s infinite}
-@keyframes cta-go{0%,55%,100%{transform:none}28%{transform:translateX(5px)}}
-@keyframes cta-ring{0%,60%{opacity:0;transform:none}64%{opacity:.9}100%{opacity:0;transform:scale(1.16,1.6)}}
-/* A word on the far side is a door: the page cuts to its chapter with a short dissolve (see goTo in membrane.js). */
-::view-transition-old(root){animation:door-out .32s cubic-bezier(.4,0,1,1) both}
-::view-transition-new(root){animation:door-in .5s cubic-bezier(.2,.7,.2,1) both}
-@keyframes door-out{to{opacity:0;transform:scale(1.05)}}
-@keyframes door-in{from{opacity:0;transform:translateY(26px)}}
-@media (prefers-reduced-motion:reduce){.cta svg,.cta::after{animation:none}}
-
-.behind{position:absolute;z-index:2;left:var(--gutter);bottom:var(--base);width:calc(100% - 2*var(--gutter));max-width:620px;opacity:0;pointer-events:none}
-.behind .big{margin:0;font-size:clamp(25px,2.6vw,40px);line-height:1.12;font-weight:480;font-stretch:104%;letter-spacing:-.022em;max-width:24ch;text-shadow:0 0 30px rgba(2,28,42,.9);transition:color .25s var(--ease)}
-/* The sentence is the menu: each of its three parts lights its force, as pointing at its word does, and opens its
-   chapter. Pointed at, a part turns white and the rest of the sentence steps back. The links only take the pointer
-   once the sentence is there (.on, set in membrane.js): from the front they would sit, unseen, over the button. */
-.behind .big a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em;text-decoration-color:rgba(228,236,233,.38);border-radius:4px;transition:color .25s var(--ease),text-decoration-color .25s var(--ease),text-shadow .25s var(--ease)}
-.behind.on .big a{pointer-events:auto;cursor:pointer}
-.behind .big:has(a.hot){color:rgba(228,236,233,.5)}
-.behind .big a.hot,.behind .big a:focus-visible{color:#fff;text-decoration-color:var(--signal);text-shadow:0 0 22px rgba(143,208,255,.55),0 0 30px rgba(2,28,42,.9)}
-.behind .big a:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
-/* Under it, the invitation, with the dot that marks where to act everywhere on the page. */
-.pick{display:flex;align-items:center;gap:10px;min-height:20px;margin:16px 0 0;font-size:14px;line-height:1.3;color:var(--mist-70)}
-.pick i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--signal);animation:pick 2.2s ease-in-out infinite}
-@keyframes pick{0%,100%{box-shadow:0 0 0 0 rgba(224,149,47,.6)}50%{box-shadow:0 0 0 7px rgba(224,149,47,0)}}
+/* The hero (2 December 2026): a mosaic of the things I do, with Alpina at its centre. Replaces the WebGL membrane.
+   The opening: a dashboard fills the screen while three words punch over it, then pulls back into the smallest tile;
+   a spark runs from it to Alpina, she wakes, and the rest lights up from her. It plays once per visit (see Hero.astro).
+   The mosaic makes room for what you look at: the tile with the focus grows and says its one line; a second click
+   (or tap) on it is a door that grows to the whole screen in the colour of its chapter, and the page lands there.
+   The smallest tile is a real dashboard: the visitor's own visit, live, kept only in their browser.
+   Everything is scoped under .hero, or under the two layers that live outside it (.hz-zoom, the opening, and
+   .hz-door, the way through), and every keyframes name starts with hz-, so nothing here meets after.css.
+   The grid moves in CSS; the script only says which tile has the focus. No sound, no voice. */
+.hero,.hz-zoom,.hz-door{
+  --deep:#021C2A;--tile:#0A2433;--tile-2:#0D2C3E;--paper:#F2F5F3;--ink:#021C2A;
+  --mist:#E4ECE9;--mist-70:rgba(228,236,233,.7);--mist-50:rgba(228,236,233,.5);
+  --sky:#8FD0FF;--blue:#1A9AE4;--signal:#E0952F;--amber:#F0B45E;--hair:rgba(143,208,255,.15);
+  /* Alpina's own sphere colours, from her app */
+  --s-core:#EFE6D2;--s-house:#5AA8F5;--s-health:#5BD68F;--s-projects:#F0896B;--s-finance:#F4C15A;--s-personal:#B68CF0;
+  --gutter:clamp(16px,3.4vw,48px);--ease:cubic-bezier(.2,.7,.2,1);
+  --sans:'Mona Sans','Helvetica Neue',Arial,sans-serif;
+  --hz0:.1s;--hz1:.05s;
+}
+html.hz-intro .hero{--hz0:3.4s;--hz1:3.55s}
+.hero{overflow-x:clip}
 
 
-/* The AI's answer: a short line from the point, then the text as it types, with the site's orange caret. */
-.answer{position:absolute;left:0;top:0;z-index:3;margin:0;padding-top:30px;font:500 13px/1 var(--mono);letter-spacing:.01em;color:var(--mist);white-space:pre;pointer-events:none;opacity:0;visibility:hidden;will-change:transform,opacity;text-shadow:0 0 6px var(--deep),0 0 14px var(--deep)}
-.answer::before{content:"";position:absolute;left:0;top:7px;width:1px;height:17px;background:rgba(228,236,233,.3)}
-.answer.gold::before{background:rgba(240,199,120,.5)}
-.answer .t{display:inline-block;transform:translateX(var(--shift,-6px))}
-.answer .c{display:inline-block;width:.55em;height:.95em;margin-left:.12em;vertical-align:-.1em;background:var(--signal)}
-.answer.blink .c{animation:caret 1.06s steps(1) infinite}
-@keyframes caret{50%{opacity:0}}
+/* ---------- The hero ---------- */
+.hero{position:relative;display:grid;grid-template-columns:minmax(290px,.62fr) 1.75fr;grid-template-rows:1fr auto;
+  grid-template-areas:"me mo" "dn mo";column-gap:clamp(28px,3vw,52px);row-gap:16px;
+  height:100svh;min-height:620px;max-height:1000px;padding:clamp(24px,5.5vh,52px) var(--gutter);
+  background:radial-gradient(50% 60% at 62% 40%,rgba(26,154,228,.12),transparent 70%),var(--deep)}
 
+.hero .me{grid-area:me;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+html.hz-run .hero .me > *{animation:hz-rise .8s var(--ease) backwards;animation-delay:calc(var(--hz1) + var(--i,0) * .08s)}
+.hero .me .ph{display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(143,208,255,.32)}
+.hero .me h1{margin:22px 0 0;font:720 clamp(42px,4.3vw,74px)/.98 var(--sans);letter-spacing:-.035em;color:#fff;white-space:nowrap}
+.hero .me h1 i{font-style:normal;color:var(--sky)}
+.hero .me .role{margin:12px 0 0;font:500 clamp(15px,1.15vw,18px)/1.3 var(--sans);color:var(--mist-70)}
+.hero .me .lede{margin:clamp(22px,4.5vh,44px) 0 0;max-width:12.5em;text-wrap:balance;font:600 clamp(22px,2.2vw,34px)/1.16 var(--sans);letter-spacing:-.018em;color:var(--mist)}
+@keyframes hz-rise{from{opacity:0;transform:translateY(14px)}}
 
-.fallback{position:absolute;left:30%;top:16%;width:60%;height:46%}
-.no-gl #gl,.no-gl #fx{display:none}
+.hero .down{grid-area:dn;align-self:end;justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:12px 18px 12px 16px;border-radius:999px;
+  box-shadow:inset 0 0 0 1px rgba(228,236,233,.24);font:580 15px/1.2 var(--sans);text-decoration:none;color:var(--mist);
+  transition:background-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+html.hz-run .hero .down{animation:hz-rise .8s var(--ease) backwards;animation-delay:calc(var(--hz1) + .4s)}
+.hero .down .dot{width:8px;height:8px;border-radius:50%;background:var(--signal);flex:none}
+.hero .down svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.hero .down:hover{background:rgba(228,236,233,.06);box-shadow:inset 0 0 0 1px rgba(228,236,233,.4)}
+.hero .down:hover svg{transform:translateY(4px)}
 
+/* ---------- The mosaic, and the room it makes ----------
+   Every track is written out (no repeat()), so the browser can move from one list to the other: the grid itself
+   slides. Each focus grows the tracks of its tile and leaves the rest to give way. */
+.hero .mosaic{grid-area:mo;display:grid;gap:12px;min-height:0;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,0.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"d b b a a t" "l m m a a t" "l m m a a t" "l m m a a t";
+  transition:grid-template-columns .75s var(--ease),grid-template-rows .75s var(--ease)}
+.hero .mosaic[data-focus="d"]{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.hero .mosaic[data-focus="b"]{grid-template-columns:minmax(0,1.35fr) minmax(0,1.75fr) minmax(0,1.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.hero .mosaic[data-focus="m"]{grid-template-columns:minmax(0,1.35fr) minmax(0,1.75fr) minmax(0,1.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,0.75fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.1fr)}
+.hero .mosaic[data-focus="a"]{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr) minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:minmax(0,0.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.hero .mosaic[data-focus="l"]{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,0.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.hero .mosaic[data-focus="t"]{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);grid-template-rows:minmax(0,0.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.hero .t-dash{grid-area:d}.hero .t-team{grid-area:t}.hero .t-alp{grid-area:a}.hero .t-life{grid-area:l}.hero .t-vs{grid-area:m}.hero .t-bot{grid-area:b}
+
+.hero .mtile{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;padding:clamp(11px,1vw,16px);border-radius:14px;
+  background:var(--tile);box-shadow:inset 0 0 0 1px var(--hair);color:var(--mist);text-decoration:none;overflow:clip;
+  transition:opacity .4s,box-shadow .3s,background-color .3s,transform .4s var(--ease);-webkit-tap-highlight-color:transparent;cursor:pointer}
+/* Pointed at with a mouse, a tile lifts and its drawing plays; the room is for the click. */
+@media (hover:hover){.hero .mtile:not(.f):hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(143,208,255,.32)}}
+.hero .mtile .art{position:relative;display:block;flex:1;min-height:0}
+.hero .mtile .art > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero .mtile .nm{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:16px;font:640 11px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
+.hero .mtile .nm svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+/* The one line each tile has: it shows only while the tile has the room. */
+.hero .mtile .fact{display:block;max-height:0;opacity:0;overflow:clip;transform:translateY(6px);font:560 clamp(13.5px,1.02vw,16px)/1.3 var(--sans);letter-spacing:-.005em;color:#fff;
+  transition:max-height .6s var(--ease),opacity .35s,transform .5s var(--ease)}
+.hero .mtile.f .fact{max-height:5.4em;opacity:1;transform:none;transition-delay:0s,.25s,.25s}
+
+/* The tile with the focus: lit edge, and its drawing does its own thing. */
+.hero .mtile.f{background:var(--tile-2);box-shadow:inset 0 0 0 1px rgba(143,208,255,.45)}
+.hero .mtile:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+
+/* The way through. On the tile with the room, its little arrow becomes an orange door handle: the site's orange
+   means "act here", and the four corners say the tile will open to the whole screen. A second click (or tap) goes
+   through. */
+.hero .mtile .open{position:absolute;right:10px;bottom:9px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 9px;border-radius:999px;
+  background:var(--signal);color:var(--deep);font:650 12px/1 var(--sans);letter-spacing:.01em;white-space:nowrap;pointer-events:none;
+  opacity:0;transform:translateY(6px) scale(.9);transform-origin:100% 100%;transition:opacity .3s,transform .45s var(--ease)}
+.hero .mtile .open svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.hero .mtile .open .dot{width:6px;height:6px;border-radius:50%;background:var(--deep);flex:none}
+.hero .mtile .open .c{transition:transform .5s var(--ease)}
+.hero .mtile .open::after{content:'';position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 2px var(--signal);opacity:0}
+.hero .mtile.f .open{opacity:1;transform:none;transition-delay:.35s}
+.hero .mtile.f .open::after{animation:hz-knock 2.4s ease-out 1.2s infinite}
+.hero .mtile.f .open .c1{animation:hz-corner 2.4s var(--ease) 1.2s infinite;--dx:-1.6px;--dy:-1.6px}
+.hero .mtile.f .open .c2{animation:hz-corner 2.4s var(--ease) 1.2s infinite;--dx:1.6px;--dy:-1.6px}
+.hero .mtile.f .open .c3{animation:hz-corner 2.4s var(--ease) 1.2s infinite;--dx:1.6px;--dy:1.6px}
+.hero .mtile.f .open .c4{animation:hz-corner 2.4s var(--ease) 1.2s infinite;--dx:-1.6px;--dy:1.6px}
+.hero .mtile.f .nm svg{opacity:0}
+.hero .mtile.f .nm{min-height:30px}
+.hero .t-alp.f .fact{margin-bottom:30px}
+.hero .open .t-touch{display:none}
+@media (hover:none){.hero .open .t-mouse{display:none}.hero .open .t-touch{display:inline}}
+@keyframes hz-knock{0%{opacity:.7;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes hz-corner{0%,100%{transform:none}30%{transform:translate(var(--dx),var(--dy))}}
+
+/* Going through: the tile grows to the whole screen in the colour of its chapter, with the chapter's title, and the
+   page lands on that chapter underneath. The opening in reverse: there a dashboard shrank into a tile; here a tile
+   grows into a chapter. */
+.hz-door{display:none;position:fixed;z-index:60;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:14px;overflow:hidden;
+  background:var(--dbg,#0B2534);color:var(--dfg,#E4ECE9)}
+.hz-door.go{display:block;animation:hz-through .62s cubic-bezier(.66,0,.24,1) forwards}
+.hz-door.out{display:block;left:0;top:0;width:100%;height:100%;border-radius:0;opacity:0;transition:opacity .45s ease}
+.hz-door .dk{position:absolute;left:var(--gutter);top:clamp(64px,12vh,120px);margin:0;font:640 12px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.hz-door .dt{position:absolute;left:var(--gutter);top:calc(clamp(64px,12vh,120px) + 24px);right:var(--gutter);max-width:16em;margin:0;font:700 clamp(30px,4.2vw,60px)/1.05 var(--sans);letter-spacing:-.03em;text-wrap:balance}
+.hz-door.go :is(.dk,.dt){animation:hz-rise .5s var(--ease) .28s backwards}
+@keyframes hz-through{to{left:0;top:0;width:100%;height:100%;border-radius:0}}
+
+/* The way in: each tile arrives as the wave from Alpina reaches it. "run" starts the clock: at once without the
+   opening, and on the first painted frame with it. */
+.hero .mosaic .mtile::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  box-shadow:inset 0 0 0 1.5px var(--sky),0 0 0 1px rgba(143,208,255,.5),inset 0 0 40px rgba(26,154,228,.35)}
+html.hz-run .hero .mosaic .mtile{animation:hz-tin .75s var(--ease) backwards;animation-delay:calc(var(--hz0) + var(--r,0) * .1s)}
+html.hz-run .hero .mosaic .mtile::after{animation:hz-flash 1s ease-out;animation-delay:calc(var(--hz0) + var(--r,0) * .1s + .05s)}
+html.hz-run .hero .mosaic .mtile.t-dash{animation-name:hz-fade;animation-delay:calc(var(--hz0) - 1.25s)}
+html.hz-run .hero .mosaic .mtile.t-dash::after{animation-delay:calc(var(--hz0) - .6s)}
+@keyframes hz-tin{from{opacity:0;transform:scale(.92)}}
+@keyframes hz-fade{from{opacity:0}}
+@keyframes hz-flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+html.hz-settled.hz-run .hero :is(.mosaic .mtile,.mosaic .mtile.t-dash,.me > *,.down){animation:none}
+html.hz-settled.hz-run .hero .mosaic .mtile.mtile::after{animation:none}
+
+/* ---------- The dashboard: the full-screen opening and the smallest tile are the same drawing ---------- */
+.hero .t-dash{background:var(--paper);box-shadow:none;padding:8px 8px 9px;color:var(--ink)}
+.hero .t-dash .nm{justify-content:flex-start;color:rgba(2,28,42,.66);font-size:10px;letter-spacing:.06em;line-height:1.15}
+.hero .t-dash .fact{color:var(--ink);font-size:clamp(12.5px,.92vw,14.5px)}
+.hero .t-dash.f{background:#fff;box-shadow:0 0 0 1px rgba(143,208,255,.6)}
+.hero .dash .card,.hz-zoom .dash .card{fill:#fff;stroke:rgba(2,28,42,.1);stroke-width:1;vector-effect:non-scaling-stroke}
+.hero .dash .ph,.hz-zoom .dash .ph{fill:rgba(2,28,42,.13)}
+.hero .dash .chip,.hz-zoom .dash .chip{fill:none;stroke:rgba(2,28,42,.2);stroke-width:1;vector-effect:non-scaling-stroke}
+.hero .dash .kv,.hz-zoom .dash .kv{fill:#021C2A;opacity:.84;transform-box:fill-box;transform-origin:0 50%}
+.hero .dash .sp,.hz-zoom .dash .sp,.hero .dash .ln,.hz-zoom .dash .ln{fill:none;stroke:var(--blue);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.hero .dash .ln,.hz-zoom .dash .ln{stroke-width:2.5}
+.hero .dash .gl,.hz-zoom .dash .gl{fill:none;stroke:rgba(2,28,42,.07);stroke-width:1;vector-effect:non-scaling-stroke}
+.hero .dash .ar,.hz-zoom .dash .ar{fill:rgba(26,154,228,.13)}
+.hero .dash .br,.hz-zoom .dash .br{fill:var(--blue);transform-box:fill-box;transform-origin:50% 100%}
+.hero .dash .br.lt,.hz-zoom .dash .br.lt{fill:var(--sky)}
+html.hz-run:not(.hz-settled) .hero .dash .kv,html.hz-run:not(.hz-settled) .hz-zoom .dash .kv{animation:hz-wide .6s var(--ease) backwards;animation-delay:calc(.15s + var(--k) * .1s)}
+html.hz-run:not(.hz-settled) .hero .dash .sp,html.hz-run:not(.hz-settled) .hz-zoom .dash .sp{animation:hz-reveal .6s var(--ease) backwards;animation-delay:calc(.3s + var(--k) * .1s)}
+html.hz-run:not(.hz-settled) .hero .dash :is(.ln,.ar),html.hz-run:not(.hz-settled) .hz-zoom .dash :is(.ln,.ar){animation:hz-reveal 1s cubic-bezier(.4,0,.2,1) .2s backwards}
+html.hz-run:not(.hz-settled) .hero .dash .br,html.hz-run:not(.hz-settled) .hz-zoom .dash .br{animation:hz-up .7s var(--ease) backwards;animation-delay:calc(.35s + var(--k) * .07s)}
+.hero .t-dash:is(.f,:hover) .dash .br{animation:hz-bar-p 1.6s var(--ease) infinite;animation-delay:calc(var(--k) * .08s)}
+.hero .t-dash:is(.f,:hover) .dash :is(.ln,.ar){animation:hz-reveal-p 1.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes hz-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hz-reveal-p{0%{clip-path:inset(0 100% 0 0)}60%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes hz-up{from{transform:scaleY(0)}}
+@keyframes hz-wide{from{transform:scaleX(0)}}
+@keyframes hz-bar-p{0%,100%{transform:none}30%{transform:scaleY(.3)}}
+
+/* The opening: a sheet the size of the screen, with the dashboard on it, shrinks onto the tile. Then a spark runs
+   from the dashboard to Alpina, and she wakes first. */
+.hz-zoom{display:none}
+html.hz-intro:not(.hz-landed) .hz-zoom{display:grid;place-items:center;position:fixed;z-index:50;left:0;top:0;width:100%;height:100%;padding:clamp(40px,12vh,120px) clamp(24px,10vw,180px);background:var(--deep);overflow:hidden;container-type:size}
+html.hz-intro:not(.hz-run) .hz-zoom .sheet > svg{visibility:hidden}
+html.hz-intro.hz-run:not(.hz-landed) .hz-zoom{animation:hz-pull 1.05s cubic-bezier(.66,0,.24,1) 1.75s forwards}
+html.hz-intro.hz-run:not(.hz-landed) .hz-zoom .sheet{animation:hz-sheet 1.05s cubic-bezier(.66,0,.24,1) 1.75s forwards}
+.hz-zoom .sheet{position:relative;width:min(100cqw,100cqh * 4 / 3);aspect-ratio:4/3;border-radius:18px;background:var(--paper);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.hz-zoom .sheet > svg{display:block;width:100%;height:100%}
+/* Three words punched over the dashboard, one after the other, fast: what I work with, before the sheet pulls back. */
+.hz-zoom .punch{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.hz-zoom .punch::before{content:'';position:absolute;inset:0;background:rgba(2,28,42,.72);opacity:0}
+.hz-zoom .punch b{grid-area:1/1;position:relative;padding:0 16px;text-align:center;text-wrap:balance;font:800 clamp(44px,8.6vw,150px)/.98 var(--sans);letter-spacing:-.045em;color:#fff;opacity:0}
+.hz-zoom .punch b{display:flex;flex-direction:column;align-items:center;gap:.2em}
+.hz-zoom .punch b span{text-wrap:balance}
+.hz-zoom .punch .lg{display:block;flex:none;width:max(44px,.6em);height:max(44px,.6em)}
+html.hz-intro.hz-run .hz-zoom .punch::before{animation:hz-veil 1.6s ease .15s}
+html.hz-intro.hz-run .hz-zoom .punch b{animation:hz-punch .5s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(.25s + var(--p) * .48s)}
+@keyframes hz-veil{0%{opacity:0}10%,82%{opacity:1}100%{opacity:0}}
+@keyframes hz-punch{0%{opacity:0;transform:scale(1.4)}18%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
+@keyframes hz-pull{to{left:var(--x,50vw);top:var(--y,50vh);width:var(--w,0px);height:var(--h,0px);padding:0;background-color:transparent}}
+@keyframes hz-sheet{to{border-radius:3px;box-shadow:none}}
+.hero .beam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible;display:none}
+html.hz-intro.hz-run:not(.hz-settled) .hero .beam{display:block}
+.hero .beam path{fill:none;stroke-linecap:round}
+.hero .beam .bh{stroke:rgba(143,208,255,.32);stroke-width:12;stroke-dasharray:.24 1.4;stroke-dashoffset:.24;animation:hz-beam .62s cubic-bezier(.5,0,.25,1) 2.8s both}
+.hero .beam .bc{stroke:#fff;stroke-width:2.6;stroke-dasharray:.16 1.4;stroke-dashoffset:.16;animation:hz-beam .62s cubic-bezier(.5,0,.25,1) 2.8s both}
+@keyframes hz-beam{to{stroke-dashoffset:-1.05}}
+
+/* ---------- Alpina: her galaxy as in her app, and the receipts agent at work ---------- */
+.hero .t-alp{gap:10px;background:linear-gradient(180deg,#071A26,#04121C);box-shadow:inset 0 0 0 1px rgba(143,208,255,.22)}
+.hero .t-alp.f{background:linear-gradient(180deg,#0A2232,#051722)}
+.hero .t-alp .hd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px}
+.hero .t-alp .hd .logo{width:26px;height:26px;flex:none}
+.hero .t-alp .hd b{font:700 14px/1 var(--sans);letter-spacing:.28em;color:var(--s-core)}
+.hero .t-alp .hd .sub{font:500 12.5px/1.2 var(--sans);color:var(--mist-50)}
+.hero .t-alp .hd .langs{display:flex;gap:4px;margin-left:auto}
+.hero .t-alp .hd .langs i{font:700 9.5px/1 var(--sans);font-style:normal;letter-spacing:.08em;padding:4px 5px 3px;border-radius:5px;color:var(--sky);box-shadow:inset 0 0 0 1px rgba(143,208,255,.4)}
+.hero .t-alp .gal{position:relative;flex:1;min-height:0}
+.hero .t-alp .gal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero .gal .lk{fill:none;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.38}
+.hero .gal .pl-ln{fill:none;stroke-width:.8;vector-effect:non-scaling-stroke;opacity:.3}
+.hero .gal .flow{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:60 1000;stroke-dashoffset:60;opacity:0;vector-effect:non-scaling-stroke;
+  animation:hz-flowc var(--gc,10s) linear infinite;animation-delay:calc(var(--i) * var(--gc,10s) / 5)}
+.hero .gal .sp{transform-box:fill-box;transform-origin:center;animation:hz-sph var(--gc,10s) var(--ease) infinite;animation-delay:calc(var(--i) * var(--gc,10s) / 5)}
+.hero .gal .halo{opacity:.16;transform-box:fill-box;transform-origin:center;animation:hz-hal var(--gc,10s) var(--ease) infinite;animation-delay:calc(var(--i) * var(--gc,10s) / 5)}
+.hero .gal .pl{transform-box:fill-box;transform-origin:center;animation:hz-twinkle 5s ease-in-out infinite;animation-delay:calc(var(--k,0) * -.7s)}
+.hero .gal .pl.plan{fill:none!important;stroke-width:1;vector-effect:non-scaling-stroke}
+.hero .gal .lb{font:600 9.5px var(--sans);letter-spacing:.02em;fill:rgba(228,236,233,.62)}
+.hero .gal .core{fill:var(--s-core);animation:none}
+.hero .gal .core-halo{fill:var(--s-core);opacity:.12;transform-box:fill-box;transform-origin:center;animation:hz-breathe 2s ease-in-out infinite}
+.hero .t-alp:is(.f,:hover){--gc:5s}
+@keyframes hz-flowc{0%{opacity:0;stroke-dashoffset:60}3%{opacity:1}16%{opacity:1;stroke-dashoffset:-1000}17%,100%{opacity:0;stroke-dashoffset:-1000}}
+@keyframes hz-sph{0%,22%,100%{transform:none}5%,15%{transform:scale(1.5)}}
+@keyframes hz-hal{0%,22%,100%{opacity:.16;transform:none}5%,15%{opacity:.42;transform:scale(1.6)}}
+@keyframes hz-breathe{50%{transform:scale(1.35);opacity:.2}}
+@keyframes hz-twinkle{50%{opacity:.45}}
+@keyframes hz-run{to{stroke-dashoffset:-1000}}
+
+/* Her agents, in a row: each lights in its sphere's colour at the moment its sphere sends its energy into her. */
+.hero .t-alp .agents{display:block;flex:none}
+.hero .t-alp .agents .pt{display:block;margin-bottom:7px;font:640 10.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mist-50)}
+.hero .t-alp .ag-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.hero .t-alp .ag{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:8px 2px 7px;border-radius:9px;color:rgba(228,236,233,.55);box-shadow:inset 0 0 0 1px rgba(228,236,233,.12);
+  animation:hz-agent var(--gc,10s) var(--ease) infinite;animation-delay:calc(var(--i) * var(--gc,10s) / 5)}
+.hero .t-alp .ag svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hero .t-alp .ag b{font:600 9.5px/1 var(--sans);letter-spacing:.02em;white-space:nowrap}
+@keyframes hz-agent{0%,22%,100%{color:rgba(228,236,233,.55);box-shadow:inset 0 0 0 1px rgba(228,236,233,.12);background-color:transparent}5%,15%{color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background-color:color-mix(in srgb,var(--c) 14%,transparent)}}
+
+/* ---------- The other drawings ---------- */
+.hero .vz-team .p :is(circle,path){fill:none;stroke:rgba(228,236,233,.78);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hero .vz-team .lead :is(circle,path){fill:rgba(143,208,255,.16);stroke:var(--sky);stroke-width:1.9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hero .vz-team :is(.p,.lead){transform-box:fill-box;transform-origin:50% 100%}
+.hero .mtile:is(.f,:hover) .vz-team .p{animation:hz-hop 1.5s var(--ease) infinite;animation-delay:calc(.25s + var(--k) * .11s)}
+.hero .mtile:is(.f,:hover) .vz-team .lead{animation:hz-hop 1.5s var(--ease) infinite}
+@keyframes hz-hop{0%,42%,100%{transform:none}18%{transform:translateY(-7px)}}
+.hero .t-team{background:linear-gradient(160deg,#00486F,#013B5B 58%,#022F49)}
+.hero .t-team.f{background:linear-gradient(160deg,#005A89,#014A72 58%,#023A5A)}
+.hero .vz-team.land{display:none}
+
+.hero .vz-layers path{fill:none;stroke:var(--sky);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hero .vz-layers .l1 path{fill:rgba(26,154,228,.2);transition:fill .5s}
+.hero .vz-layers g{transition:transform .6s var(--ease)}
+.hero .mtile:is(.f,:hover) .vz-layers .l1{transform:translateY(-10px)}
+.hero .mtile:is(.f,:hover) .vz-layers .l3{transform:translateY(10px)}
+.hero .mtile:is(.f,:hover) .vz-layers .l1 path{fill:rgba(26,154,228,.42)}
+
+.hero .vz-trade .grid{fill:none;stroke:rgba(228,236,233,.1)}
+.hero .vz-trade .pr{fill:none;stroke:var(--sky);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.hero .vz-trade .run{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:60 1000;stroke-dashoffset:60;animation:hz-run var(--tr,5s) linear infinite}
+.hero .vz-trade .mk{transform-box:fill-box;transform-origin:center;animation:hz-beat var(--tr,5s) var(--ease) infinite;animation-delay:calc(var(--k) * .9s)}
+.hero .vz-trade .buy{fill:var(--sky)}
+.hero .vz-trade .sell{fill:var(--signal)}
+.hero .mtile:is(.f,:hover) .vz-trade{--tr:2s}
+/* The bot's box is a bar most of the time: there it shows the wide chart; when it opens and stands squarer, the
+   square one. */
+.hero .t-bot .art{container-type:size}
+.hero .t-bot .vz-trade.sq{display:none}
+@container (aspect-ratio < 1.9){.hero .t-bot .vz-trade.wide{display:none}.hero .t-bot .vz-trade.sq{display:block}}
+@keyframes hz-beat{0%,55%,100%{transform:none}22%{transform:scale(1.7)}}
+
+/* Me vs Claude: two cards, tilted as in the site's "My version vs AI version" drawing, with "vs" between them. On
+   each card code goes by, then one visual and another, and it ends on a whole dashboard. Claude's card takes its own
+   route (DAX, the audit, a visual, a dark dashboard) at a slightly different pace. A generic illustration until the
+   project has real screens; the audit's figures are the real ones (17 October 2026). */
+.hero .t-vs .art{container-type:size}
+.hero .t-vs .duel{position:absolute;inset:0}
+.hero .t-vs .card{position:absolute;top:50%;height:min(96cqh,47cqw * 4 / 3);aspect-ratio:3/4;border-radius:10px;overflow:clip;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .7s var(--ease)}
+.hero .t-vs .card svg{display:block;width:100%;height:100%}
+.hero .t-vs .c-me{left:3%;transform:translateY(-50%) rotate(-6deg);--cy:12s}
+.hero .t-vs .c-ai{right:3%;transform:translateY(-50%) rotate(6deg);--cy:13.5s}
+.hero .t-vs:is(.f,:hover) .c-me{transform:translateY(-50%) rotate(-2.5deg);--cy:9s}
+.hero .t-vs:is(.f,:hover) .c-ai{transform:translateY(-50%) rotate(2.5deg);--cy:10s}
+.hero .t-vs .vsx{position:absolute;left:50%;top:50%;z-index:2;display:grid;place-items:center;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+  background:var(--signal);color:var(--deep);font:800 12.5px/1 var(--sans);letter-spacing:.02em;box-shadow:0 0 0 4px var(--tile);transition:box-shadow .3s}
+.hero .t-vs.f .vsx{box-shadow:0 0 0 4px var(--tile-2)}
+@container (aspect-ratio < 0.95){
+  .hero .t-vs .card{top:auto;height:min(58cqh,64cqw * 4 / 3)}
+  .hero .t-vs .c-me{left:3%;top:3%;transform:rotate(-6deg)}
+  .hero .t-vs .c-ai{right:3%;bottom:3%;transform:rotate(6deg)}
+  .hero .t-vs:is(.f,:hover) .c-me{transform:rotate(-2.5deg) translate(-4px,-4px)}
+  .hero .t-vs:is(.f,:hover) .c-ai{transform:rotate(2.5deg) translate(4px,4px)}
+}
+.hero .k-tt{font:800 7.2px var(--sans);letter-spacing:.08em}
+.hero .k-pr{font:700 10px var(--sans);fill:#8FD0FF}
+.hero .k-hd{font:700 9px var(--sans);fill:#E4ECE9;letter-spacing:.04em}
+.hero .k-rs{font:700 9.5px var(--sans);fill:#F0B45E}
+.hero .k-st{opacity:0}
+.hero .k-st.s0{animation:hz-k0 var(--cy,12s) linear infinite}
+.hero .k-st.s1{animation:hz-k1 var(--cy,12s) linear infinite}
+.hero .k-st.s2{animation:hz-k2 var(--cy,12s) linear infinite}
+.hero .k-st.s3{animation:hz-k3 var(--cy,12s) linear infinite}
+@keyframes hz-k0{0%,1%{opacity:0}3%,18%{opacity:1}21%,100%{opacity:0}}
+@keyframes hz-k1{0%,19%{opacity:0}22%,38%{opacity:1}41%,100%{opacity:0}}
+@keyframes hz-k2{0%,39%{opacity:0}42%,58%{opacity:1}61%,100%{opacity:0}}
+@keyframes hz-k3{0%,59%{opacity:0}62%,95%{opacity:1}99%,100%{opacity:0}}
+.hero .k-code{animation:hz-kscroll var(--cy,12s) linear infinite}
+@keyframes hz-kscroll{0%{transform:translateY(0)}20%,100%{transform:translateY(-70px)}}
+.hero .k-cover{transform-box:fill-box;transform-origin:50% 100%;animation:hz-kcover var(--cy,12s) steps(9,end) infinite}
+@keyframes hz-kcover{0%{transform:scaleY(1)}17%,100%{transform:scaleY(0)}}
+.hero .k-au{animation:hz-kau var(--cy,12s) var(--ease) infinite;animation-delay:calc(var(--j) * .18s)}
+@keyframes hz-kau{0%,20%{opacity:0;transform:translateX(-6px)}24%,100%{opacity:1;transform:none}}
+.hero .k-bar{transform-box:fill-box;transform-origin:50% 100%;animation:hz-kbar var(--cy,12s) var(--ease) infinite;animation-delay:calc(var(--j) * .1s)}
+@keyframes hz-kbar{0%,20%{transform:scaleY(0)}28%,100%{transform:scaleY(1)}}
+.hero .k-line{animation:hz-kline var(--cy,12s) linear infinite}
+@keyframes hz-kline{0%,41%{clip-path:inset(0 100% 0 0)}52%,100%{clip-path:inset(0 0 0 0)}}
+.hero .k-donut{transform-box:fill-box;transform-origin:center;animation:hz-kdonut var(--cy,12s) var(--ease) infinite}
+@keyframes hz-kdonut{0%,40%{transform:rotate(-90deg) scale(.6);opacity:0}48%,100%{transform:none;opacity:1}}
+.hero .k-pc{transform-box:fill-box;transform-origin:center;animation:hz-kpc var(--cy,12s) var(--ease) infinite;animation-delay:calc(var(--j) * .12s)}
+@keyframes hz-kpc{0%,60%{opacity:0;transform:scale(.7)}65%,100%{opacity:1;transform:none}}
+
+/* Life HQ: the app on a phone; with the room, the phone grows from its foot and the screen pans down to the walk. */
+/* The phone keeps its proportions whatever room the tile has: as tall as the tile allows, or as wide. */
+.hero .t-life .art{display:flex;align-items:flex-end;justify-content:center;container-type:size}
+.hero .t-life .phone{position:relative;height:min(100cqh,100cqw * 1600 / 780);aspect-ratio:780/1600;border-radius:18px;border:3px solid #2A3F47;background:#111C17;overflow:clip;
+  transform-origin:50% 100%;transition:transform .7s var(--ease);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.hero .t-life .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:object-position 1.4s var(--ease)}
+.hero .t-life .phone svg{display:block;width:100%;height:100%}
+.hero .lhq .l-k{font:700 9px var(--sans);letter-spacing:.14em;fill:rgba(237,234,226,.55)}
+.hero .lhq .l-t{font:800 19px var(--sans);letter-spacing:-.02em;fill:#EDEAE2}
+.hero .lhq .l-g{fill:#B5E36A}
+.hero .lhq .l-c{font:700 7.4px var(--sans);letter-spacing:.12em;fill:#EDEAE2}
+.hero .lhq .l-s{font:500 10px var(--sans);fill:rgba(237,234,226,.6)}
+.hero .lhq .l-b{font:750 11px var(--sans);fill:#0E1712}
+.hero .lhq :is(.pu-a,.pu-leg,.pu-sh,.pu-to){fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hero .lhq .pu-a{stroke:#D9A27A;stroke-width:5;animation:hz-pu-a var(--pu,1.6s) ease-in-out infinite}
+.hero .lhq .pu-leg{stroke:#D9A27A;stroke-width:6.5}
+.hero .lhq .pu-sh{stroke:#263238;stroke-width:8.5}
+.hero .lhq .pu-to{stroke:#EDEAE2;stroke-width:10}
+.hero .lhq .pu-b{transform-origin:57.1px 241.6px;animation:hz-pu-b var(--pu,1.6s) ease-in-out infinite}
+.hero .t-life:is(.f,:hover) .lhq{--pu:1.05s}
+@keyframes hz-pu-b{0%,100%{transform:rotate(-14deg)}50%{transform:none}}
+@keyframes hz-pu-a{0%,100%{d:path("M140.8 206.5L142.7 224L144.5 241.6")}50%{d:path("M146.8 227.8L129.7 232.1L144.5 241.6")}}
+
+/* ---------- Narrower windows ---------- */
+@media (max-width:1099px){
+  .hero{grid-template-columns:minmax(250px,.58fr) 1.7fr}
+  .hero .me h1{font-size:clamp(38px,4.6vw,56px)}
+}
+@media (max-width:899px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto auto auto;grid-template-areas:"me" "mo" "dn";height:auto;min-height:0;max-height:none}
+  .hero .mosaic{height:600px}
+}
+/* The phone: the mosaic keeps its height, so the room one tile takes is given back by the others, and the page
+   below never moves. */
 @media (max-width:759px){
-  .top .name{font-size:14px}
-  .copy,.behind{bottom:calc(env(safe-area-inset-bottom,0px) + 118px)}
-  .kicker{margin-bottom:14px}
-  .answer{font-size:12px}
-  .fallback{left:5%;top:14%;width:90%;height:34%}
+  .hero{padding:20px 16px 26px;row-gap:16px}
+  .hero .me .ph{width:48px;height:48px}
+  .hero .me h1{margin-top:14px;font-size:clamp(36px,10.4vw,46px)}
+  .hero .me .role{margin-top:7px;font-size:15px}
+  .hero .me .lede{margin-top:14px;font-size:20px;max-width:15em}
+  .hero .mosaic{height:600px;gap:8px;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"d b b b" "a a a a" "a a a a" "a a a a" "a a a a" "t t l l" "m m l l" "m m l l" "m m l l"}
+  .hero .mosaic[data-focus]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+  .hero .mosaic[data-focus="d"]{grid-template-columns:minmax(0,2fr) minmax(0,0.67fr) minmax(0,0.67fr) minmax(0,0.67fr);grid-template-rows:minmax(0,1.9fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr)}
+  .hero .mosaic[data-focus="b"]{grid-template-columns:minmax(0,0.7fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,2.6fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,0.9fr)}
+  .hero .mosaic[data-focus="a"]{grid-template-rows:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,0.8fr) minmax(0,0.8fr) minmax(0,0.8fr) minmax(0,0.8fr)}
+  .hero .mosaic[data-focus="t"]{grid-template-columns:minmax(0,1.45fr) minmax(0,1.45fr) minmax(0,0.55fr) minmax(0,0.55fr);grid-template-rows:minmax(0,1fr) minmax(0,0.85fr) minmax(0,0.85fr) minmax(0,0.85fr) minmax(0,0.85fr) minmax(0,2.4fr) minmax(0,0.85fr) minmax(0,0.85fr) minmax(0,0.85fr)}
+  .hero .mosaic[data-focus="m"]{grid-template-columns:minmax(0,1.45fr) minmax(0,1.45fr) minmax(0,0.55fr) minmax(0,0.55fr);grid-template-rows:minmax(0,1fr) minmax(0,0.85fr) minmax(0,0.85fr) minmax(0,0.85fr) minmax(0,0.85fr) minmax(0,0.8fr) minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1.25fr)}
+  .hero .mosaic[data-focus="l"]{grid-template-columns:minmax(0,0.55fr) minmax(0,0.55fr) minmax(0,1.45fr) minmax(0,1.45fr);grid-template-rows:minmax(0,1fr) minmax(0,0.85fr) minmax(0,0.85fr) minmax(0,0.85fr) minmax(0,0.85fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.1fr)}
+  .hero .mtile{border-radius:12px;padding:10px;gap:5px}
+  .hero .mtile .nm{font-size:10px;letter-spacing:.07em;min-height:14px}
+  .hero .mtile .nm svg{width:14px;height:14px}
+  .hero .mtile .fact{font-size:13px}
+  .hero .t-dash{padding:6px}
+  .hero .t-dash .nm{display:none}
+  .hero .t-dash .fact{font-size:11.5px}
+  .hero .t-team{flex-direction:row;align-items:center;gap:10px}
+  .hero .t-team .art{flex:0 0 42%;height:100%}
+  .hero .t-team .nm{flex:none}
+  .hero .t-team .fact{flex:1}
+  .hero .t-team:not(.f) .nm{flex:1}
+  .hero .t-team.f{flex-direction:column;align-items:stretch}
+  .hero .t-team.f .art{flex:1;width:100%}
+  .hero .t-team:not(.f) .fact{display:none}
+  .hero .t-bot{flex-direction:row;align-items:center;gap:10px}
+  .hero .t-bot .art{align-self:stretch}
+  .hero .t-bot .nm{flex:none}
+  .hero .t-bot:not(.f) .fact{display:none}
+  .hero .t-bot.f{flex-direction:column;align-items:stretch}
+  .hero .vz-team.port{display:none}.hero .vz-team.land{display:block}
+  .hero .t-alp{display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"hd hd" "gal agents" "gal fact" "gal ." ;gap:6px 12px;padding:12px}
+  .hero .t-alp .hd{grid-area:hd}.hero .t-alp .gal{grid-area:gal}.hero .t-alp .agents{grid-area:agents;align-self:center}.hero .t-alp .ag b{display:none}.hero .t-alp .ag{padding:7px 0}.hero .t-alp .agents .pt{font-size:9.5px}.hero .t-alp .fact{grid-area:fact}
+  .hero .t-alp .hd .sub{display:none}
+  .hero .gal .lb{display:none}
+  .hero .t-vs .vsx{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:10.5px;box-shadow:0 0 0 3px var(--tile)}
+  .hero .t-vs .card{border-radius:7px}
 }
-@media (max-width:759px) and (max-height:700px){
-  h1{font-size:46px}
-  .kicker{display:none}
-}
-/* With reduced motion the scroll still leads behind, but as a cut instead of a flight. */
+
+
+/* ---------- The visit, live: the smallest tile is a real dashboard of the visitor's own visit ----------
+   The script writes the numbers (once a second) and the bars' heights (as --v); the bars grow with a transition, so
+   nothing is drawn frame by frame. The bar of the tile that has the room is orange. Nothing leaves the browser. */
+:is(.hero,.hz-zoom) .dash .v-tt{font:700 17px var(--sans);letter-spacing:-.01em;fill:var(--ink)}
+:is(.hero,.hz-zoom) .dash .v-pv{font:500 9px var(--sans);fill:rgba(2,28,42,.56)}
+:is(.hero,.hz-zoom) .dash .v-lv{font:700 8.5px var(--sans);letter-spacing:.12em;fill:var(--ink)}
+:is(.hero,.hz-zoom) .dash .v-dot{fill:var(--signal);transform-box:fill-box;transform-origin:center;animation:hz-live 1.6s ease-in-out infinite}
+:is(.hero,.hz-zoom) .dash .v-kl{font:650 8.5px var(--sans);letter-spacing:.08em;fill:rgba(2,28,42,.56)}
+:is(.hero,.hz-zoom) .dash .v-kv{font:760 26px var(--sans);letter-spacing:-.02em;fill:var(--ink)}
+:is(.hero,.hz-zoom) .dash .pg{fill:rgba(2,28,42,.08)}
+:is(.hero,.hz-zoom) .dash .pgf{fill:var(--blue);transform-box:fill-box;transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .9s var(--ease)}
+:is(.hero,.hz-zoom) .dash .bv{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(var(--v,.04));transition:transform .9s var(--ease)}
+:is(.hero,.hz-zoom) .dash .bv.on .br{fill:var(--signal)}
+:is(.hero,.hz-zoom) .dash .nw{fill:var(--blue);transform-box:fill-box;transform-origin:center;animation:hz-live 1.6s ease-in-out infinite}
+@keyframes hz-live{50%{transform:scale(1.5);opacity:.55}}
+
+/* Reduced motion: no opening, no tour, no movement; the mosaic and the numbers still read. */
 @media (prefers-reduced-motion:reduce){
-  .hero{height:250vh;height:250svh}
-  .stage.tug,.cue i,.pick i{animation:none}
+  :is(.hero,.hz-zoom,.hz-door),:is(.hero,.hz-zoom,.hz-door) *,:is(.hero,.hz-zoom,.hz-door) *::before,:is(.hero,.hz-zoom,.hz-door) *::after{animation:none!important;transition:none!important}
+  /* Me vs Claude: without its slideshow, each card shows where it ends, a finished dashboard. */
+  .hero .t-vs .k-st.s3{opacity:1}
 }
