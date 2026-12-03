@@ -1,21 +1,29 @@
 ---
-// The end of the page: four ways to reach Wilson, as four things to press, and the last line.
+// The end of the page: where else to find Wilson, as two things to press, and the last line. GitHub was taken out on
+// 3 December 2026 (Wilson).
+// No email here (Wilson, 2 December 2026): he does not want to be written to from the site. The address is on the CV,
+// for whoever really needs it. Each row says what is behind it, so it is a place to go, not just a channel.
 import { person } from '../data/site';
 import Icon from './Icon.astro';
 import Title from './Title.astro';
+
+const go = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8"/></svg>';
+const rows = [
+  { href: person.linkedin, icon: 'in' as const, n: 'LinkedIn', t: 'My career and what colleagues say.', ext: true },
+  { href: person.cv, icon: 'doc' as const, n: 'The CV', t: 'Every role and every date, on one page.', ext: false },
+];
 ---
 <section class="sx ct" id="contact" data-sec data-glow aria-labelledby="ct-t">
   <div class="glow" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#wl-dark)" /></svg></div>
   <div class="w">
     <div class="ct-h">
-      <div class="ent"><svg class="sig-c" viewBox="0 0 160 100" aria-hidden="true"><circle class="rg" cx="50" cy="50" r="12"/><circle class="rg" cx="50" cy="50" r="12"/><circle class="rg" cx="50" cy="50" r="12"/><path class="ln" d="M62 50h92"/><circle class="dt" cx="50" cy="50" r="5"/></svg><p class="ent-n">Contact</p></div>
-      <Title id="ct-t" a="Say hello." />
+      <div class="ent"><svg class="sig-c" viewBox="0 0 160 100" aria-hidden="true"><circle class="rg" cx="50" cy="50" r="12"/><circle class="rg" cx="50" cy="50" r="12"/><circle class="rg" cx="50" cy="50" r="12"/><path class="ln" d="M62 50h92"/><circle class="dt" cx="50" cy="50" r="5"/></svg><p class="ent-n">Elsewhere</p></div>
+      <Title id="ct-t" a="Find me here." />
     </div>
     <div class="ct-g" data-seq>
-      <a class="ct-i" href={`mailto:${person.email}`} data-play><Icon name="mail" /><span>{person.email}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8"/></svg></a>
-      <a class="ct-i" href={person.linkedin} rel="noopener" data-play><Icon name="in" /><span>LinkedIn</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8"/></svg></a>
-      <a class="ct-i" href={person.github} rel="noopener" data-play><Icon name="git" /><span>GitHub</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8"/></svg></a>
-      <a class="ct-i" href={person.cv} data-play><Icon name="doc" /><span>The CV</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8"/></svg></a>
+      {rows.map(r => (
+        <a class="ct-i" href={r.href} rel={r.ext ? 'noopener' : undefined} data-play><Icon name={r.icon} /><span><b>{r.n}</b><small>{r.t}</small></span><Fragment set:html={go} /></a>
+      ))}
     </div>
   </div>
 </section>

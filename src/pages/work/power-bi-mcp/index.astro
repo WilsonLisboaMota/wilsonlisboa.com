@@ -3,7 +3,7 @@ import Page from '../../../layouts/Page.astro';
 ---
 <Page
   title="An AI with governed access to Power BI · Wilson Mota"
-  description="Claude reads a Power BI semantic model through Microsoft's MCP endpoint, read-only, on a tenant built from scratch. What it took, what broke, and what the first queries found."
+  description="Claude reads a Power BI semantic model through Microsoft's MCP endpoint, read-only, on a tenant built from scratch. What it took, what broke and what the first queries found."
   back={{ href: '/#bi', label: 'Business Intelligence' }}
 >
   <section class="sec hd" aria-labelledby="t">
@@ -26,17 +26,17 @@ import Page from '../../../layouts/Page.astro';
     <div class="lab"><h2 class="meta" id="s-q">The question</h2></div>
     <div class="read">
       <p>Everyone wants an AI "on top of" their reports. The hard part is not the AI; it is giving it access that a regulated company could sign off: read-only, scoped, under a named user, with nothing stored in between.</p>
-      <p><strong>So I built that access from scratch, on this domain, and let Claude use it.</strong> The model is a CRM report of mine, with the numbers masked.</p>
+      <p><strong>So I built that access from scratch on this domain and let Claude use it.</strong> The model is a CRM report of mine, with the numbers masked.</p>
     </div>
   </section>
 
   <section class="sec" aria-labelledby="s-h">
     <div class="lab"><h2 class="meta" id="s-h">How it works</h2></div>
     <div>
-      <h2 class="h">Four pieces, and none of them is custom code.</h2>
+      <h2 class="h">Four pieces. None of them is custom code.</h2>
       <ol class="steps">
         <li><b>A tenant of my own.</b><span>A Power BI account on this domain, with the tenant setting "Power BI Model Context Protocol server endpoints" switched on.</span></li>
-        <li><b>An app registered in Entra.</b><span>Single tenant, a public client with no secret, delegated read permissions on datasets and workspaces, and admin consent.</span></li>
+        <li><b>An app registered in Entra.</b><span>Single tenant, a public client with no secret, delegated read permissions on datasets and workspaces and admin consent.</span></li>
         <li><b>A connector in Claude.</b><span>Pointed at Microsoft's endpoint, <code>api.fabric.microsoft.com/v1/mcp/powerbi</code>, with that app's client ID. Sign-in is single sign-on; no password is typed anywhere.</span></li>
         <li><b>A model in a shared workspace.</b><span>The report, published to a workspace of the Pro type. Claude writes the DAX and runs it; the model answers with my permissions, so row-level security would apply.</span></li>
       </ol>
@@ -73,7 +73,7 @@ import Page from '../../../layouts/Page.astro';
       <h2 class="h">The schema came through. Every query failed.</h2>
       <div class="read">
         <p>From my personal workspace, reading the model's structure worked at once. But every query, even <code>EVALUATE ROW("Test", 1)</code>, came back with "Couldn't reach Power BI". Starting the Premium per-user trial changed nothing.</p>
-        <p><strong>What fixed it:</strong> publishing the same report to a shared workspace of the Pro type. There, the first query answered immediately, and the old model kept failing. Microsoft's documentation does not explain why. The observation is recorded as it is.</p>
+        <p><strong>What fixed it:</strong> publishing the same report to a shared workspace of the Pro type. There, the first query answered immediately while the old model kept failing. Microsoft's documentation does not explain why. The observation is recorded as it is.</p>
       </div>
     </div>
   </section>
@@ -82,7 +82,7 @@ import Page from '../../../layouts/Page.astro';
     <div class="lab"><h2 class="meta" id="s-f">First results</h2></div>
     <ul class="lim">
       <li><b>A consistency check</b><span>Revenue by product, summed, equals the model's own [Overall Revenue] measure to the cent.</span></li>
-      <li><b>Seven broken measures</b><span>Of 98, each run once with no filters. Two are the cause, and five more fail because they depend on them: columns that load as text are compared with numbers.</span></li>
+      <li><b>Seven broken measures</b><span>Of 98, each run once with no filters. Two are the cause. Five more fail because they depend on them: columns that load as text are compared with numbers.</span></li>
       <li><b>A number still to reconcile</b><span>[Active Players] returns 597 with no filters, while the report page shows 1,645. The page's filters are the likely cause. Not settled yet.</span></li>
     </ul>
   </section>
@@ -90,7 +90,7 @@ import Page from '../../../layouts/Page.astro';
   <section class="sec" aria-labelledby="s-l" id="limits">
     <div class="lab"><h2 class="meta" id="s-l">Limitations</h2></div>
     <ul class="lim">
-      <li><b>Not public</b><span>A visitor cannot open it: the connection needs their own Claude and their own Microsoft access. It is shown live in conversations, and as a recording here, later.</span></li>
+      <li><b>Not public</b><span>A visitor cannot open it: the connection needs their own Claude and their own Microsoft access. It is shown live in conversations and, later, as a recording here.</span></li>
       <li><b>A trial</b><span>The licence that makes it work ends on 16 December 2026. After that it needs a paid licence, or the live demo stops.</span></li>
       <li><b>One tool off</b><span>Microsoft's "generate query" tool needs Copilot, so it stays disabled. Claude writes the DAX itself.</span></li>
       <li><b>Masked data</b><span>The numbers are not business figures. The structure, the measures and the faults are real.</span></li>
@@ -101,12 +101,12 @@ import Page from '../../../layouts/Page.astro';
   <section class="sec" aria-labelledby="s-n">
     <div class="lab"><h2 class="meta" id="s-n">Next</h2></div>
     <div class="read">
-      <p>The same model, three ways: the original report, my repaired version, and a dashboard Claude builds through this connection. Recorded, so the comparison can be watched.</p>
+      <p>The same model, three ways: the original report, my repaired version and a dashboard Claude builds through this connection. Recorded, so the comparison can be watched.</p>
     </div>
   </section>
 
   <footer class="foot">
-    <p>Sources: the decision log of this site (17 October 2026), the tenant and app settings, and the query transcripts.</p>
+    <p>Sources: the decision log of this site (17 October 2026), the tenant and app settings and the query transcripts.</p>
   </footer>
 </Page>
 

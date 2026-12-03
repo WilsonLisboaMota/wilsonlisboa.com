@@ -1,8 +1,10 @@
 ---
-// Business Intelligence: what Wilson is today, first. The path that led there opens on request, as steps that climb;
-// the button that opens it hangs from the middle of the Today card's bottom edge and carries the steps in small.
+// Business Intelligence: the job today, taken apart like a Power BI decomposition tree (2 December 2026). On the left
+// the job; in the middle its four parts; on the right, for the part that is picked, where in the earlier roles it was
+// learned. It replaced the Today card and the steps of the path, which Wilson found confusing and of little use: the
+// past now only appears as the reason the present can be trusted. Every role and date stays on the CV.
 // Then the proof, as cards. The section is a sheet laid over the dark one before it.
-import { roles, todayTiles, proofs } from '../data/site';
+import { job, proofs } from '../data/site';
 import Card from './Card.astro';
 import Sheet from './Sheet.astro';
 import Icon from './Icon.astro';
@@ -28,64 +30,62 @@ sig += `<path d="${box(268, 118, 112, 164)}" style="--dl:.4s"/>`;
 });
 sig += `<circle class="ring" cx="244" cy="168" r="4.5"/><circle cx="244" cy="168" r="4.5"/>`;
 
-const now = roles[roles.length - 1];
-const first = roles[0].id;
-const chev = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8l4-3.8"/></svg>';
+// The wires of the tree. Each column's rows are of equal height (the boxes sit inside padded rows, with no gap), so a
+// row's middle is always at (k + 0.5) / n of the column, and the wires can be drawn once, here, in a box 100 by 100
+// that the browser stretches to the column's height. The stroke keeps its width (non-scaling-stroke).
+const pick = 'platform';
+const n = job.parts.length;
+const mid = (k: number, of: number) => +(((k + 0.5) / of) * 100).toFixed(2);
+const wire = (y0: number, y1: number) => `M0 ${y0}C55 ${y0} 45 ${y1} 100 ${y1}`;
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
 <section class="sx paper" id="bi" data-sec data-glow aria-labelledby="bi-t">
   <div class="glow" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#wl-paper)" /></svg></div>
   <div class="w">
     <div class="hd">
       <div class="ent"><svg class="sig sig-dash" viewBox="0 0 400 300" aria-hidden="true" set:html={sig}></svg><p class="ent-n">Business Intelligence</p></div>
-      <Title id="bi-t" a="Seven years of Power BI." b="Now with Databricks and Claude." />
+      <Title id="bi-t" a="Seven years of Power BI." b="Certified in Databricks. Building more with Claude." />
     </div>
 
-    <div class="today" data-tilt="soft" data-play>
-      <p class="today-ld">Seven years in regulated environments, from analyst to manager.</p>
-      <div class="today-h">
-        <p class="st live">Today</p>
-        <h3>{now.title}</h3>
-        <p class="org">In this position since June 2025</p>
-      </div>
-      <ul class="tiles" data-seq>
-        {todayTiles.map(t => <li><Icon name={t.icon} /><span>{t.t}</span></li>)}
-      </ul>
-    </div>
+    <div class="dc" data-dc data-pick={pick} data-play>
+      <p class="dc-ld">Seven years in regulated environments, from analyst to manager.</p>
+      <div class="dc-g">
+        <p class="dc-h dc-h1">Today</p>
+        <p class="dc-h dc-h2">The job</p>
+        <p class="dc-h dc-h3">Where I learned it</p>
+        <div class="dc-top">
 
-    <div class="path-w" id="trajectory">
-      <button class="go-b go-path" type="button" aria-expanded="false" aria-controls="bh-path">
-        <span class="pm" aria-hidden="true">{roles.map((r, k) => <i style={`--h:${r.level};--k:${k}`}></i>)}</span>
-        <span class="x">See my full career path</span><span class="y">Hide my career path</span>
-        <Fragment set:html={chev} />
-      </button>
-      <div class="bh" id="bh-path">
-        <div class="bh-in">
-          <div class="path" data-pick={first}>
-            <div class="steps" role="tablist" aria-label="The path, step by step">
-              {roles.map(r => (
-                <button class:list={['step', { on: r.id === first }]} type="button" role="tab" aria-selected={r.id === first ? 'true' : 'false'} data-role={r.id} style={`--h:${r.level}`}>
-                  <span class="bar"></span><span class="yr">{r.from}</span><span class="nm">{r.short}</span>
-                </button>
-              ))}
-            </div>
-            <div class="role">
-              {roles.map(r => (
-                <div class:list={['role-p', { on: r.id === first }]} data-for={r.id}>
-                  <p class="meta">{r.when}</p>
-                  <h4>{r.title} · {r.org}</h4>
-                  <ul>{r.bullets.map(b => <li>{b}</li>)}</ul>
-                  {r.note && <p class="nt">{r.note}</p>}
-                  {r.tools.length > 0 && <p class="chips">{r.tools.map(t => <span>{t}</span>)}</p>}
-                </div>
-              ))}
-            </div>
-          </div>
+          <h3>{job.title}</h3>
+          <p class="dc-org">{job.org} <span class="st live">Since {job.since}</span></p>
+          <a class="dc-cv" href="/cv/">See my full career path <Fragment set:html={arrow} /></a>
+        </div>
+        <svg class="dc-w dc-w1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {job.parts.map((p, k) => <path data-for={p.id} d={wire(50, mid(k, n))} />)}
+        </svg>
+        <div class="dc-ks" role="tablist" aria-label="The job, in four parts">
+          {job.parts.map((p, k) => (
+            <div class="dc-row"><button class:list={['dc-k', { on: p.id === pick }]} type="button" role="tab" id={`dc-k-${p.id}`} aria-selected={p.id === pick ? 'true' : 'false'} aria-controls={`dc-p-${p.id}`} tabindex={p.id === pick ? 0 : -1} data-k={p.id} style={`--i:${k}`}><Icon name={p.icon} /><span>{p.t}</span><svg class="dc-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.2 2 8 6l-3.8 4"/></svg></button></div>
+          ))}
+        </div>
+        <div class="dc-w2" aria-hidden="true">
+          {job.parts.map((p, k) => (
+            <svg class:list={['dc-w', { on: p.id === pick }]} data-for={p.id} viewBox="0 0 100 100" preserveAspectRatio="none">
+              {p.roots.map((_, j) => <path d={wire(mid(k, n), mid(j, p.roots.length))} />)}
+            </svg>
+          ))}
+        </div>
+        <div class="dc-ps">
+          {job.parts.map(p => (
+            <ol class:list={['dc-p', { on: p.id === pick }]} id={`dc-p-${p.id}`} role="tabpanel" aria-labelledby={`dc-k-${p.id}`} data-for={p.id}>
+              {p.roots.map((r, j) => <li style={`--i:${j}`}><div class="dc-r"><b class="dc-yr">{r.yr}</b><p><span class="dc-o">{r.org}</span>{r.t}</p></div></li>)}
+            </ol>
+          ))}
         </div>
       </div>
     </div>
 
     <h3 class="sub">Projects and certification</h3>
-    <div class="cards three" data-seq>
+    <div class:list={['cards', proofs.length === 3 ? 'three' : 'two']} data-seq>
       {proofs.map(p => <Card w={p} />)}
     </div>
   </div>

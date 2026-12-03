@@ -722,3 +722,134 @@
 #work .live .vz-agents .ag{animation:ag-lit var(--gc,10s) var(--ease) infinite;animation-delay:calc(var(--i) * var(--gc,10s) / 5)}
 #work .card:is(:hover,:focus-visible,.play) .vz-agents{--gc:5s}
 @keyframes ag-lit{0%,22%,100%{color:rgba(228,236,233,.42)}5%,15%{color:var(--c)}}
+
+/* ================= 2 December 2026, second round: the job as a decomposition tree, and "Find me here" ================= */
+/* The BI card: the job on the left, its four parts in the middle, and where the picked part was learned on the right,
+   joined by wires as in Power BI's decomposition tree. The rows of each column are equal and padded (no gap), so the
+   wires, drawn once in a 100 by 100 box stretched to the column, always meet the middle of a box. */
+#work .dc{position:relative;margin-top:clamp(22px,3.4vh,36px);padding:clamp(20px,3vw,40px);border-radius:22px;background:var(--card);box-shadow:0 30px 70px -44px rgba(13,27,36,.45),inset 0 0 0 1px var(--hair2)}
+#work .dc-ld{margin:0 0 clamp(18px,2.6vh,28px);padding-bottom:18px;text-align:center;text-wrap:balance;border-bottom:1px solid var(--hair2);font-size:clamp(17px,1.45vw,21px);line-height:1.45;color:var(--fg2)}
+#work .dc-g{display:flex;flex-direction:column}
+#work .dc-h{font:450 11.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);margin:0 0 10px}
+#work .dc-top{position:relative}
+#work .dc-top h3{margin-top:10px;font-size:clamp(28px,2.5vw,40px);line-height:1.04;font-weight:640;letter-spacing:-.028em;text-wrap:balance}
+#work .dc-org{margin-top:8px;font-size:17px;color:var(--fg2)}
+#work .dc-cv{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:15px;font-weight:580;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px;transition:gap .3s var(--ease),border-color .25s}
+#work .dc-cv svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#work .dc-cv:hover{gap:13px;border-color:var(--fg)}
+/* The parts: grey boxes; the picked one turns solid, as the selected node of the tree does. */
+#work .dc-ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#work .dc-k{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:14px 14px 14px 16px;border-radius:14px;background:var(--bg);color:var(--fg);font-size:15.5px;line-height:1.25;font-weight:600;cursor:pointer;transition:background-color .3s,color .3s,transform .35s var(--ease),box-shadow .3s}
+#work .dc-k span{flex:1;min-width:0}
+#work .dc-k .ic{width:28px;height:28px;color:var(--acc);overflow:visible;transition:color .3s}
+#work .dc-k .ic path{transform-box:fill-box;transform-origin:center}
+#work .dc-go{flex:none;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.35;transition:opacity .3s,transform .35s var(--ease)}
+#work .dc-k:hover{background:#E4ECE8}
+#work .dc-k.on{background:var(--solid);color:var(--on-solid);box-shadow:0 16px 30px -18px rgba(13,27,36,.7)}
+#work .dc-k.on .ic{color:#8FD0FF}
+#work .dc-k.on .dc-go{opacity:1}
+#work .dc-k:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+/* Pointed at, a part moves towards its roots and its icon does what it stands for, as on the old Today card. */
+#work .dc-k:is(:hover,:focus-visible) .dc-go{transform:translateX(3px)}
+#work .dc-k:is(:hover,:focus-visible) .ic,#work .dc.play .dc-k.on .ic{animation:t-hop 2.8s var(--ease) infinite}
+#work .dc-k:is(:hover,:focus-visible) .ic-team .p1,#work .dc.play .dc-k.on .ic-team .p1{animation:t-join 2.8s var(--ease) infinite}
+#work .dc-k:is(:hover,:focus-visible) .ic-layers .p0,#work .dc.play .dc-k.on .ic-layers .p0{animation:t-up 2.8s var(--ease) infinite}
+#work .dc-k:is(:hover,:focus-visible) .ic-layers .p2,#work .dc.play .dc-k.on .ic-layers .p2{animation:t-dn 2.8s var(--ease) infinite}
+#work .dc-k:is(:hover,:focus-visible) .ic-spark .p0,#work .dc.play .dc-k.on .ic-spark .p0{animation:t-turn 2.8s var(--ease) infinite}
+#work .dc-k:is(:hover,:focus-visible) .ic-compass .p1,#work .dc.play .dc-k.on .ic-compass .p1{animation:t-find 2.8s var(--ease) infinite}
+/* The roots: a year, where, and one line. Only the picked part's are shown; they come in one after another. */
+/* Every part's roots share one cell, hidden but still taking room, so the card keeps the height of the tallest and
+   nothing below it moves when another part is picked. */
+#work .dc-ps{display:grid}
+#work .dc-p{grid-area:1/1;display:grid;align-content:start;gap:8px;visibility:hidden}
+#work .dc-p.on{visibility:visible}
+#work .dc-r{display:flex;align-items:baseline;gap:16px;width:100%;padding:14px 18px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair2);transition:box-shadow .3s,transform .35s var(--ease)}
+#work .dc-r:hover{box-shadow:inset 0 0 0 1px var(--hair),0 14px 26px -20px rgba(13,27,36,.55);transform:translateX(4px)}
+#work .dc-yr{flex:none;width:2.6em;font-size:clamp(20px,1.7vw,26px);line-height:1.1;font-weight:660;letter-spacing:-.02em;color:var(--acc)}
+#work .dc-r p{font-size:16px;line-height:1.45;color:var(--fg)}
+#work .dc-o{display:block;margin-bottom:2px;font-size:13px;line-height:1.4;font-weight:500;color:var(--fg3)}
+#work .dc-w{display:none}
+@media (prefers-reduced-motion:no-preference){
+  #work .dc-p.on li{animation:dc-in .5s var(--ease) backwards;animation-delay:calc(.22s + var(--i,0) * .09s)}
+  #work .dc-w2 .dc-w.on{animation:dc-wipe .5s var(--ease) backwards}
+}
+@keyframes dc-in{from{opacity:0;translate:-16px 0}}
+@keyframes dc-wipe{from{clip-path:inset(0 100% 0 0)}}
+/* On a phone: the job, the four parts two by two, then the roots of the picked one. */
+@media (max-width:959px){
+  #work .dc-h1{order:0}#work .dc-top{order:1;margin-bottom:24px}#work .dc-h2{order:2}#work .dc-ks{order:3;margin-bottom:24px}#work .dc-h3{order:4}#work .dc-ps{order:5}
+  #work .dc-k{flex-direction:column;align-items:flex-start;gap:12px;padding:16px 14px 14px}
+  #work .dc-go{position:absolute;top:16px;right:14px}
+  #work .dc-r{padding:14px 16px;gap:14px}
+}
+/* From 960 px: five columns (job, wires, parts, wires, roots) and two rows (titles, tree). */
+@media (min-width:960px){
+  #work .dc-g{display:grid;grid-template-columns:minmax(0,3fr) clamp(36px,4vw,64px) minmax(0,3.3fr) clamp(44px,5vw,80px) minmax(0,4.4fr);grid-template-rows:auto minmax(330px,auto)}
+  #work .dc-h1{grid-area:1/1}#work .dc-h2{grid-area:1/3}#work .dc-h3{grid-area:1/5}
+  #work .dc-top{grid-area:2/1;align-self:center;padding-right:18px}
+  /* A point where the job's wires leave it. */
+  #work .dc-top::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--acc)}
+  #work .dc-ks{grid-area:2/3;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,1fr);gap:0}
+  #work .dc-row{display:flex;align-items:center;padding:5px 0}
+  #work .dc-k:hover,#work .dc-k:focus-visible{transform:translateX(5px)}
+  #work .dc-w{display:block;width:100%;height:100%;overflow:visible}
+  #work .dc-w1{grid-area:2/2}
+  #work .dc-w2{grid-area:2/4;position:relative}
+  #work .dc-w2 .dc-w{position:absolute;inset:0;display:none}
+  #work .dc-w2 .dc-w.on{display:block}
+  #work .dc-w path{fill:none;stroke:var(--hair);stroke-width:1.5;vector-effect:non-scaling-stroke;transition:stroke .3s,stroke-width .3s}
+  #work .dc-w2 path,
+  #work .dc[data-pick="team"] .dc-w1 [data-for="team"],
+  #work .dc[data-pick="platform"] .dc-w1 [data-for="platform"],
+  #work .dc[data-pick="ai"] .dc-w1 [data-for="ai"],
+  #work .dc[data-pick="strategy"] .dc-w1 [data-for="strategy"]{stroke:var(--acc);stroke-width:2}
+  #work .dc-ps{grid-area:2/5}
+  #work .dc-p{gap:0;grid-auto-rows:1fr}
+  #work .dc-p li{display:flex;align-items:center;padding:5px 0}
+}
+@media (min-width:960px) and (max-width:1179px){#work .dc-k{font-size:14.5px;gap:10px;padding-inline:12px}#work .dc-k .ic{width:24px;height:24px}}
+
+/* Contact became "Find me here" (Wilson, 2 December 2026): no email, three places, each saying what is there. */
+#work .ct-i span b{display:block;font-weight:620}
+#work .ct-i span small{display:block;margin-top:4px;font-size:clamp(14px,1.1vw,16px);line-height:1.4;font-weight:450;letter-spacing:0;color:var(--fg2)}
+/* A sheet with no "Not there yet" (Life HQ and Alpina, at Wilson’s request) spreads its three columns over the width. */
+
+/* ==========================================================================================================
+   2 December 2026, third round (Wilson, on the private link of the second):
+   - The job tree: "Since June 2025" moved under the title, on Corient's line; "Pick a part" is gone.
+   - Alpina's sheet became five replayed moments, which the fourth round took out again (see below).
+   ========================================================================================================== */
+#work .dc-top h3{margin-top:0}
+#work .dc-org{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+#work .dc-org .st{font-size:inherit;line-height:inherit}
+
+/* ==========================================================================================================
+   2 December 2026, fourth round: the clean box. Wilson found the lists "What I decided / What the AI does" forced,
+   and the notes under them filler ("who cares?"). A box now holds what he did with AI, in sentences he would say
+   himself: a lead in full white, the rest softer. Beside them, one thing to look at. No column titles over the
+   text, no captions that only justify it. On a wide screen the sentences run in two columns, so a box with eight
+   of them is still seen whole.
+   ========================================================================================================== */
+#work dialog.sheet:has(.did-g){width:min(1160px,calc(100% - 32px));max-height:min(94vh,900px)}
+#work .did-g{grid-template-columns:minmax(0,1fr)}
+#work .did li{position:relative;margin-bottom:13px;padding-left:20px;font-size:16px;line-height:1.48;color:var(--fg2);text-wrap:pretty;break-inside:avoid}
+#work .did li:last-child{margin-bottom:0}
+#work .did li::before{content:"";position:absolute;left:0;top:.66em;width:9px;height:2px;border-radius:1px;background:var(--acc)}
+#work .did b{font-weight:620;color:var(--fg)}
+#work .pf-phone .phone{width:min(210px,60%)}
+@media (min-width:700px){
+  #work .did-g{grid-template-columns:minmax(0,1fr) minmax(0,200px);gap:26px 44px}
+  #work .did-g.solo{grid-template-columns:minmax(0,1fr)}
+  #work .pf-phone .phone{width:100%}
+}
+@media (min-width:1100px){
+  #work .did-g{grid-template-columns:minmax(0,1fr) minmax(0,186px);gap:26px 52px}
+  #work .did{columns:2;column-gap:46px}
+}
+@media (min-width:700px) and (max-height:800px){
+  #work dialog.sheet:has(.did-g){padding-top:30px;padding-bottom:30px}
+  #work dialog.sheet:has(.did-g) .bh-g{margin-top:18px;padding-top:18px}
+}
+/* Two proof cards, when "Me vs Claude" joined "Claude × Power BI": two columns, not three with a hole. */
+@media (min-width:640px){#work .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){#work .cards.two .card-v{aspect-ratio:5/2}#work .cards.two .vz-term{padding:0 46px;gap:9px;font-size:14.5px}}

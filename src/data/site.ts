@@ -40,15 +40,13 @@ export interface Work {
   cta?: string;
   /** A card with no sheet behind it: it leaves the site. */
   external?: boolean;
-  aiLabel?: string;
-  me?: string[];
-  ai?: string[];
-  not?: string[];
+  /** What he did with AI here, told the way he would tell it (2 December 2026): a lead, and the rest of the sentence.
+   *  It took the place of the lists "What I decided / What the AI does", which he found forced. */
+  did?: { b: string; t?: string }[];
   proof?:
     | { kind: 'bars'; cap: string; goal: number; rows: { l: string; v: number; t: string }[] }
-    | { kind: 'steps'; cap: string; steps: string[] }
-    | { kind: 'stats'; cap: string; stats: { v: string; l: string }[] }
-    | { kind: 'phone'; cap: string; src: string; alt: string };
+    | { kind: 'steps'; steps: string[] }
+    | { kind: 'phone'; title?: string; src: string; alt: string; w: number; h: number };
 }
 
 // The trading bot's research results: how sure the edge is real, against the bar set before the tests.
@@ -70,16 +68,24 @@ export const projects: Work[] = [
     benefit: 'Six AI specialists plan my training, meals and recovery.',
     parts: ['Training', 'Nutrition', 'Recovery', 'Progress', 'The app', 'HQ'],
     line: 'Six AI specialists and one shared folder plan my training, meals and recovery around the week I actually have.',
-    aiLabel: 'What the AI does',
-    me: ['Designed the structure: one folder as the shared brain, one owner per file.', 'Set the rules: records are only added, never rewritten, and the AI never invents precision.', 'Make the calls. The specialists analyse and propose.'],
-    ai: ['Six chats, each with one job: HQ, training, nutrition, progress, the app and recovery.', 'Built the plan, 14 exercise sheets and a phone app with a 3D figure.', 'Rebuilds the Excel report from the raw files, never by hand.'],
-    not: ['Early days: no trend is read before week three.', 'The app has not been tested on a real phone yet.'],
-    proof: { kind: 'phone', cap: 'A walking day. Shown in English here; the app itself is in Portuguese.', src: '/work/life-hq-app.jpg', alt: 'The phone app on a walking day: today asks only for a walk, 20 to 30 minutes on the treadmill, shown by a small 3D figure.' },
+    did: [
+      { b: 'I built my own training app with Claude Code.', t: '30 exercises, animated entirely in code, with no 3D software and nothing bought.' },
+      { b: 'Its 3D trainer trains with me:', t: 'he counts every rep at the right tempo, times my rests and logs each set, with the phone across the room.' },
+      { b: 'I gave the app a 3D model of my own body,', t: 'built from a tape measure and a scale. It is my before and after, without photos.' },
+      { b: 'Scripts pull my biometrics several times a day:', t: 'sleep, stress, activity and heart rate from my ring, weight and body fat from my scale and much more. The app cross-references it all and tells me how my health is doing and how to improve it.' },
+      { b: 'I take a picture of my meal.', t: 'One agent reads the image and another works out the calories and the protein.' },
+    ],
+    // The sheet, rewritten on 2 December 2026 from the project's own files (CLAUDE.md, hq/decisions.md, app/app.md,
+    // training.md, reports/README.md). "Not there yet" left at Wilson's request. The AI reads no ring data here: the app's
+    // own code does, so the column says the AI built the app that reads it.
+    proof: { kind: 'phone', src: '/work/life-hq-app.jpg', alt: 'The phone app on a walking day: today asks only for a walk, 20 to 30 minutes on the treadmill, shown by a small 3D figure.', w: 390, h: 800 },
   },
   // Alpina took the smart home's place on 2 December 2026: the house is one of her spheres (Wilson, 1 December).
-  // Her facts: her own README and plans (Claude as her brain; six spheres), the receipts agent's code and its first
-  // runs (24 and 26 November 2026), and the house's handover file. Two things are written ahead of reality, at
-  // Wilson's request: her finances on a local AI (due by the end of December) and French (she speaks Portuguese today).
+  // Her facts: her own README, code and plans (cerebro.py, agentes.py, ferramentas/, voz/, planos/), and the house's
+  // handover file. The sheet was rewritten on 2 December 2026 at Wilson's request, deeper and without "Not there yet".
+  // Written ahead of reality, at Wilson's request: the local AI (planned, not built: her speech recognition is already
+  // local, the model is not), her finances on it, and French (she speaks Portuguese and English today).
+  // Nothing about the house beyond generalities, no names, no times; the festival she keeps the books for is not named.
   {
     id: 'alpina',
     name: 'Alpina',
@@ -92,12 +98,19 @@ export const projects: Work[] = [
     big: true,
     benefit: 'My own assistant runs the house and files my receipts.',
     parts: ['Blinds that follow the sun', 'Solar and energy', 'A wall display', 'Receipts, filed on their own', 'Finances on a local AI', 'Portuguese, English, French'],
-    line: 'My custom-made personal assistant, with Claude as her brain. She runs the house, and her agents file my receipts, keep my finances in check and run the family agenda.',
-    aiLabel: 'What the AI does',
-    me: ['Set the rules: check first, simulate before changing, back up before every change.', 'An automation never overrides something done by hand.', 'Nothing physical moves without my consent, and every receipt waits for my check.'],
-    ai: ['Writes the house’s configuration and the wall display, straight through Home Assistant.', 'Simulated 25 cases with fake sensors before one set of rules went live.', 'Her receipts agent watches a shared folder, reads each receipt, adds it to a sheet and holds back duplicates.'],
-    not: ['The lighting routine is written, but not yet seen live.', 'Knowing which room is in use is still to come.'],
-    proof: { kind: 'stats', cap: 'From the project’s own records.', stats: [{ v: '10', l: 'blinds under her routines' }, { v: '25', l: 'cases simulated before going live' }, { v: '8', l: 'receipts filed on her first real run' }] },
+    line: 'My custom-made personal assistant, with a voice. She uses Claude when she needs real brain power and a local AI when she needs privacy.',
+    // Fourth round, 2 December 2026: these sentences are Wilson's own edit of the proposal. DECISIONS.md lists what is
+    // ahead of reality (the Chromecast set-up). The sentence about his wife's assistant was taken out on 3 December.
+    did: [
+      { b: 'I built her a galaxy of my life in 3D.', t: 'Every node is a different source and they are all connected, so she can cross-reference them. Energy travels from node to node while she thinks.' },
+      { b: 'I redesigned our TV’s home screen with Claude Code,', t: 'repaired the software faults it had and set up the Chromecast around my family.' },
+      { b: 'Our TV has no command to dim its picture.', t: 'So she works its menus like a remote. Now it darkens by itself every night.' },
+      { b: 'She keeps a committee’s books.', t: 'I drop a photo of a receipt in a folder. She reads it, enters it and files it without me.' },
+      { b: 'My blinds follow the sun and the weather.', t: 'Their YAML file alone has over 2,500 lines of code.' },
+      { b: 'Our heating was leaving the house cold at night.', t: 'Claude went through thirty days of data and found why: a screen under the thermostat was warming it by two degrees.' },
+      { b: 'She does not listen on her own yet.', t: 'The next step is to root an Amazon Echo Dot, strip Alexa out of it and turn it into a Wyoming satellite for Home Assistant, with my own wake word, Whisper on my GPU and a local model on Ollama that answers in under a second.' },
+    ],
+    proof: { kind: 'phone', title: 'Her galaxy', src: '/work/alpina-galaxy.jpg', alt: 'Her app on a phone: a dark galaxy of connected nodes for the house, health, projects, finances and personal admin, with her at the centre and a ring of light as the talk button.', w: 469, h: 1015 },
   },
   {
     id: 'cfo',
@@ -109,11 +122,13 @@ export const projects: Work[] = [
     icon: 'coins',
     benefit: 'Traces where the money goes.',
     line: 'My whole financial situation, live: where the money goes, what changed and what comes next.',
-    aiLabel: 'What the AI did',
-    me: ['Set the rule: the AI never calculates. Code does the sums; the AI classifies and explains.', 'Kept a human check on what the AI classifies.', 'Set a commercial version aside, for three reasons that are on record.'],
-    ai: ['Profiled the bank exports: formats, duplicates, transfers and gaps.', 'Wrote the pipeline in Python, from raw exports to analytics.', 'Flagged what it did not know instead of filling the gaps.'],
-    not: ['The product itself: phase one is not built.', 'About 29% of spending had no named payee on the statement.', 'The rules were written by hand for these banks. A second user would need new ones.'],
-    proof: { kind: 'steps', cap: 'About 2,400 real transactions. Every number traces back to one of them.', steps: ['Bank exports come in', 'They are cleaned', 'They become one ledger', 'The ledger is analysed'] },
+    did: [
+      { b: 'I gave Claude four years of masked bank statements from two countries.', t: 'It worked through thousands of transactions to find the trends.' },
+      { b: 'My local AI found a bill that was paid twice,', t: 'a yearly subscription that should not exist and a recurring payment that was too high, which it caught from the refunds the same company kept sending back.' },
+      { b: 'It forecasts my next 90 days', t: 'and gives me recommendations, like a financial controller.' },
+      { b: 'In one day, Claude built a program that monitors and forecasts the Swiss mortgage rate,', t: 'so I can decide when to switch between a fixed and a variable mortgage.' },
+    ],
+    proof: { kind: 'steps', steps: ['Bank exports come in', 'They are cleaned', 'They become one ledger', 'The ledger is analysed'] },
   },
   {
     id: 'radar',
@@ -124,12 +139,13 @@ export const projects: Work[] = [
     area: 'Property',
     icon: 'pin',
     benefit: 'Looks for deals that add up.',
-    line: 'Brings together the property investments with the best economic viability, and alerts me when a hot deal appears.',
-    aiLabel: 'What the AI is built to do',
-    me: ['Set the criteria for a deal that makes economic sense.', 'Keep one list, so the same property is never shown twice.', 'Asked for an alert only when a new hot deal appears.'],
-    ai: ['Find listings across portals and remove the duplicates.', 'Run the numbers: yield, cash flow and the equity needed.', 'Rate the risk, and say what information is missing.'],
-    not: ['In alpha: no alert has been sent yet.', 'Not every portal allows automated collection.', 'Rents are estimates, not income.'],
-    proof: { kind: 'steps', cap: 'Built for my own investments, and the kind of tool an estate agent would want.', steps: ['Find the listings', 'Remove the duplicates', 'Run the numbers', 'Rate the risk', 'Alert me'] },
+    line: 'Finds the property investments that make the most economic sense and alerts me when a hot deal appears.',
+    did: [
+      { b: 'I am building a radar for property deals.', t: 'It gathers listings from several portals and removes the duplicates, so I never see the same property twice.' },
+      { b: 'It runs the numbers on each one:', t: 'yield, cash flow and the equity needed.' },
+      { b: 'It rates the risk of each deal', t: 'and tells me what information is still missing.' },
+    ],
+    proof: { kind: 'steps', steps: ['Find the listings', 'Remove the duplicates', 'Run the numbers', 'Rate the risk', 'Alert me'] },
   },
   {
     id: 'bot',
@@ -142,76 +158,50 @@ export const projects: Work[] = [
     icon: 'trend',
     benefit: 'Tests trading ideas on paper.',
     line: 'AI builds a trading bot in minutes. The hard part is tuning it to behave the way I would.',
+    did: [
+      { b: 'Three bots trade on their own every weekday, with paper money:', t: 'they read the day’s news on 15 US stocks, score it and place the orders. 40 runs, not one error.' },
+      { b: 'I turned it into an experiment:', t: 'one bot reads the news with AI, one with a fixed word list, one ignores the news. After 38 trading days, the AI is ahead.' },
+      { b: 'Before risking money, I had Claude test six well-known strategies', t: 'on 98 years of stocks and on Bitcoin, against a bar set in advance. None passed, so no real money went in.' },
+      { b: 'I put a second AI agent to audit the first.', t: 'It rebuilt the tests from scratch, matched every result and found 3 bugs in the testing code.' },
+      { b: 'So far the AI has read 3,090 news items.', t: 'Total cost: 7 cents.' },
+    ],
     href: bot,
     cta: 'Read the case study',
-    aiLabel: 'What the AI did',
-    me: ['Chose the broker: Alpaca, with one paper account per bot.', 'Chose the AI that reads the news: Jev, through OpenRouter.', 'Kept it to stocks, and to paper money.'],
-    ai: ['Wrote the test engine, the bots and their tests.', 'A second AI agent redid the research sums and found 3 bugs in the test code.', "An audit of the bot's code added four safety rules before the pilot."],
-    not: ['No proven edge: none of the three ideas reached the bar.', 'No real money. The pilot is reviewed on 11 December 2026.'],
     proof: { kind: 'bars', cap: 'How sure can we be that the edge is real? The bar, set before the tests: 95%.', ...sure },
   },
 ];
 
 // ---------- Business Intelligence ----------
-// What the role is today, as four things to see. From the four lines of the CV for Corient.
-export const todayTiles: { icon: 'team' | 'layers' | 'spark' | 'compass'; t: string }[] = [
-  { icon: 'team', t: 'A team of six developers' },
-  { icon: 'layers', t: 'The Power BI platform' },
-  { icon: 'spark', t: 'Automation and AI' },
-  { icon: 'compass', t: 'Reporting strategy' },
-];
-
-export interface Role {
-  id: string;
-  org: string;
-  short: string;
-  title: string;
-  when: string;
-  from: number;
-  /** How high the step stands on the path. */
-  level: number;
-  /** main: a BI role; side: alongside one; pre: before BI. */
-  kind: 'main' | 'side' | 'pre';
-  bullets: string[];
-  tools: string[];
-  note?: string;
-}
-
-// In the order they happened, so the steps climb to the right.
-export const roles: Role[] = [
-  {
-    // The CV gives years only for the end ("10/2016 – 2019").
-    id: 'hop', org: 'HOP', short: 'HOP', title: 'Business consulting', when: '2016 – 2019', from: 2016, level: 1, kind: 'pre',
-    bullets: ['Led the market research team.', 'Business consulting, before BI.', 'A few highly technical spreadsheets were the first step towards working with data.'],
-    tools: [],
-  },
-  {
-    id: 'sl', org: 'Scores & Levels', short: 'Scores & L.', title: 'BI Analyst', when: '09/2019 – 03/2021', from: 2019, level: 2, kind: 'main',
-    bullets: ['Developed and maintained 10+ advanced Power BI reports.', 'Developed the on-premises (small-scale) data warehouse.'],
-    tools: ['SQL Server', 'SSIS', 'Power BI', 'Excel'],
-  },
-  {
-    id: 'wv', org: 'WeValue – Consulting', short: 'WeValue', title: 'Co-founder', when: '11/2019 – 01/2021', from: 2019, level: 2, kind: 'side',
-    bullets: ['Management and client advisory: 9 of the 10 projects I submitted were approved.', 'Responsible for public contracts.'],
-    tools: ['Excel'],
-  },
-  {
-    id: 'fl', org: 'Freelance', short: 'Freelance', title: 'BI Consultant', when: '03/2021 – 11/2021', from: 2021, level: 3, kind: 'main',
-    bullets: ['Developed Power BI reports that delivered management gains for clients.', 'Focused on the Power BI user experience, with positive client feedback.', 'Managed a SQL database and several SSIS ETL processes.'],
-    tools: ['SQL Server', 'SSIS', 'Power BI', 'Excel'],
-  },
-  {
-    id: 'sf', org: 'Stonehage Fleming', short: 'Stonehage F.', title: 'Senior BI Analyst', when: '12/2021 – 05/2025', from: 2021, level: 4, kind: 'main',
-    bullets: ['Led the implementation and configuration of Power BI Service in the company.', 'Responsible for the Dremio and dbt architecture, security and governance.', 'Developed several Alteryx processes that support business operations.', 'Developed products with SSIS, Visual Studio, MDM and Mage.ai.'],
-    tools: ['SQL Server', 'SSIS', 'Alteryx', 'Mage.ai', 'Power BI', 'Excel', 'Dremio', 'Business Central', 'Copilot'],
-  },
-  {
-    id: 'corient', org: 'Corient', short: 'Corient', title: 'Business Intelligence Manager', when: '06/2025 – today', from: 2025, level: 5, kind: 'main',
-    bullets: ['Lead a team of 6 BI developers delivering analytical solutions to the whole group.', 'Own the Power BI platform, ensuring governance, security and scalability.', 'Drive automation and AI adoption to increase business performance.', 'Partner with leadership to shape reporting strategy and ensure compliance.'],
-    tools: ['SQL Server', 'Mage.ai', 'Power BI', 'Tableau', 'Databricks', 'Copilot', 'Claude'],
-    note: 'Stonehage Fleming became part of Corient: one continuous path since 2021.',
-  },
-];
+// The job today, taken apart like a decomposition tree (2 December 2026; it replaced the Today card and the steps of
+// the path). The four parts are the four lines of the CV for Corient; each part's roots are the earlier lines of the
+// CV where that part was learned. Every root is a CV line, shortened; the pairing of part and root is the proposal.
+export interface Root { yr: string; org: string; t: string }
+export const job: { title: string; org: string; since: string; parts: { id: string; icon: 'team' | 'layers' | 'spark' | 'compass'; t: string; roots: Root[] }[] } = {
+  title: 'Business Intelligence Manager',
+  org: 'Corient',
+  since: 'June 2025',
+  parts: [
+    { id: 'team', icon: 'team', t: 'Leadership', roots: [
+      { yr: '2016', org: 'HOP · Business consulting', t: 'Led the market research team.' },
+      { yr: '2019', org: 'WeValue · Co-founder', t: 'Co-founded a consultancy: 9 of the 10 projects I submitted were approved.' },
+    ] },
+    { id: 'platform', icon: 'layers', t: 'Power BI platform', roots: [
+      { yr: '2019', org: 'Scores & Levels · BI Analyst', t: 'Built the data mart under my first reports.' },
+      { yr: '2021', org: 'Stonehage Fleming · Senior BI Analyst', t: 'Led the rollout of Power BI Service in the company.' },
+      { yr: '2021', org: 'Stonehage Fleming · Senior BI Analyst', t: 'Owned the Dremio semantic layer architecture, its security and governance.' },
+    ] },
+    { id: 'ai', icon: 'spark', t: 'Automation and AI', roots: [
+      { yr: '2021', org: 'Stonehage Fleming · Senior BI Analyst', t: 'Built the Alteryx and Mage.ai processes that support the business.' },
+      { yr: '2026', org: 'Databricks', t: 'Certified Data Analyst.' },
+      { yr: '2026', org: 'My own project', t: 'Connected Claude to a live Power BI model, read-only.' },
+    ] },
+    { id: 'strategy', icon: 'compass', t: 'Reporting strategy', roots: [
+      { yr: '2016', org: 'HOP · Business consulting', t: 'Learned the business side, before BI.' },
+      { yr: '2019', org: 'Scores & Levels · BI Analyst', t: 'Developed and maintained 10+ advanced Power BI reports.' },
+      { yr: '2021', org: 'Freelance · BI Consultant', t: 'Built reports around their users, for management gains.' },
+    ] },
+  ],
+};
 
 export const proofs: Work[] = [
   {
@@ -222,28 +212,17 @@ export const proofs: Work[] = [
     live: true,
     viz: 'term',
     answer: '7 of 98 measures fail.',
-    line: 'The AI asks the model, under my permissions. It never touches the data. On its first day it ran every measure once.',
+    line: 'Claude works on a live Power BI model, under my own permissions.',
+    did: [
+      { b: 'I connected Claude to a live Power BI model.', t: 'On its first day it ran all 98 measures and found 7 failing.' },
+      { b: 'It traced the 7 to one cause:', t: 'a column that loads as text and is compared with a number.' },
+      { b: 'It found that every “vs last year” figure was showing this year’s value:', t: 'the calendar was linked to nothing.' },
+      { b: 'It caught four measures formatted in rupees', t: 'inside a euro report.' },
+      { b: 'I am recording the videos now.', t: 'I will share my research and the results soon, so you can compare my report with the one Claude builds on the same model.' },
+    ],
     href: '/work/power-bi-mcp/',
     cta: 'Read the case study',
-    aiLabel: 'What the AI did',
-    me: ['A live connection, not screenshots: the version an interviewer can watch.', 'Read-only, under a named user, with no secret stored anywhere.', 'The data: my own CRM report, masked.'],
-    ai: ["Planned the four pieces from Microsoft's documentation.", 'Registered the app and set the tenant setting, each step with my permission.', 'Diagnosed why every query failed at first, and found the fix.'],
-    not: ['Not public: a visitor cannot open it. It is shown live in conversation.', 'It runs on a trial licence that ends on 16 December 2026.', "Microsoft's endpoint is in preview and may change."],
-    proof: { kind: 'steps', cap: 'Four pieces, and none of them is custom code.', steps: ['A tenant', 'An app', 'A connector', 'A model'] },
-  },
-  {
-    id: 'crm',
-    // "Me vs Claude", as on its hero tile (2 December 2026); it was "My version vs AI version".
-    name: 'Me vs Claude',
-    status: 'Audit done · the AI version is next',
-    tag: 'In progress',
-    viz: 'stack',
-    answer: 'same model, two reports.',
-    line: 'My own report next to one Claude builds on the same model, so anyone can compare the two. Recorded, so the comparison can be watched.',
-    aiLabel: 'What the AI did',
-    me: ['Built my version, and keep it untouched as the reference.', 'Set the rule: improvements are measured, not claimed.'],
-    ai: ['Audited the model through the live connection: 98 measures, 7 failing, 2 root causes.'],
-    not: ['The AI version has not been built yet.', 'The recording is still to come.'],
+    proof: { kind: 'steps', steps: ['A tenant', 'An app', 'A connector', 'A model'] },
   },
   {
     id: 'dbx',
@@ -277,7 +256,7 @@ export const quotes = [
     name: 'Daniela Gomez',
     job: 'Operation Team Manager',
     org: "HOP · Wilson's manager",
-    role: "Operation Team Manager at HOP, and Wilson's manager",
+    role: "Operation Team Manager at HOP and Wilson's manager",
   },
   {
     id: 'jm',

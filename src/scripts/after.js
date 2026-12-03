@@ -1,36 +1,34 @@
 // Below the hero: small behaviours only. Every one of them adds or removes a class or an attribute, sets a custom
 // property when the pointer moves, or opens a native dialog; none draws, or runs on every frame. With this script
-// missing the page still reads: the path is open, every card shows its few words, and each card with a page is a link.
+// missing the page still reads: the job shows one part and where it was learned, every card shows its few words, and
+// each card with a page is a link.
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-// ---------- panels that open (the path) ----------
-const pairs = $$('#work .go-b').map(btn => ({ btn, panel: document.getElementById(btn.getAttribute('aria-controls')) })).filter(p => p.panel);
-const setOpen = (p, open) => {
-  p.btn.setAttribute('aria-expanded', String(open));
-  p.panel.classList.toggle('open', open);
-  // What opened is brought into view, so that pressing the button is seen to do something.
-  if (open) setTimeout(() => p.panel.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }), 460);
-};
-pairs.forEach(p => p.btn.addEventListener('click', () => setOpen(p, p.btn.getAttribute('aria-expanded') !== 'true')));
-// Any link to the trajectory opens the path on arrival.
-const pathPair = pairs.find(p => p.panel.id === 'bh-path');
-const openPath = () => { if (pathPair && location.hash === '#trajectory') setOpen(pathPair, true); };
-addEventListener('hashchange', openPath);
-$$('a[href="#trajectory"]').forEach(a => a.addEventListener('click', () => pathPair && setOpen(pathPair, true)));
-openPath();
-
-// ---------- the path: pick a step, see that role ----------
-$$('#work .path').forEach(path => {
-  const steps = $$('.step', path), panels = $$('.role-p', path);
+// ---------- the job as a decomposition tree: pick a part, see where it was learned ----------
+// (2 December 2026; it replaced the panel that opened the path, and the path's steps.) A click or a tap picks a part;
+// under a mouse, pointing at one is enough. The wires and the roots of the picked part are shown by CSS.
+$$('#work [data-dc]').forEach(dc => {
+  const ks = $$('.dc-k', dc);
   const show = id => {
-    steps.forEach(s => { const on = s.dataset.role === id; s.classList.toggle('on', on); s.setAttribute('aria-selected', String(on)); });
-    panels.forEach(p => p.classList.toggle('on', p.dataset.for === id));
+    if (dc.dataset.pick === id) return;
+    dc.dataset.pick = id;
+    ks.forEach(k => { const on = k.dataset.k === id; k.classList.toggle('on', on); k.setAttribute('aria-selected', String(on)); k.tabIndex = on ? 0 : -1; });
+    $$('.dc-p, .dc-w2 .dc-w', dc).forEach(p => p.classList.toggle('on', p.dataset.for === id));
   };
-  path.addEventListener('click', e => { const s = e.target.closest('.step'); if (s) show(s.dataset.role); });
+  dc.addEventListener('click', e => { const k = e.target.closest('.dc-k'); if (k) show(k.dataset.k); });
+  if (fine) ks.forEach(k => k.addEventListener('pointerenter', () => show(k.dataset.k)));
+  // Arrow keys move between the parts, as in any list of tabs.
+  dc.addEventListener('keydown', e => {
+    const i = ks.indexOf(document.activeElement);
+    if (i < 0 || !['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+    e.preventDefault();
+    const k = ks[(i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length];
+    k.focus(); show(k.dataset.k);
+  });
 });
 
 // ---------- cards: a sheet behind each, and a tilt under a mouse ----------

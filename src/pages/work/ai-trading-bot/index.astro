@@ -29,7 +29,7 @@ const { A, C, D } = pilot.bots;
       <div role="listitem"><p class="v">10% rule</p><p class="l">At most 10% goes into one stock.</p></div>
       <div role="listitem"><p class="v">Diversification</p><p class="l">Up to five stocks at a time.</p></div>
     </div>
-    <p class="proof-sum">Cheap to run, and stable so far. <span>Whether it makes money is another question.</span></p>
+    <p class="proof-sum">Cheap to run and stable so far. <span>Whether it makes money is another question.</span></p>
   </section>
 
   <section class="sec" aria-labelledby="s-w" id="who">
@@ -41,15 +41,15 @@ const { A, C, D } = pilot.bots;
           <li>Chose the tools: Alpaca as the broker, because it gives each bot its own account; Jev, through OpenRouter, to read the news; and Laya, a free model that runs on my own PC.</li>
           <li>Did the groundwork: the first research, the sign-ups and the deposits.</li>
           <li>Set the rule for the AI: try to prove each idea wrong first, with the pass mark written down before any test.</li>
-          <li>Chose a two-month pilot on paper, with the review fixed for 11 December, and no real money until then.</li>
+          <li>Chose a two-month pilot on paper, with the review on 11 December and no real money until then.</li>
         </ul>
       </div>
       <div class="ai">
         <h3>What the AI did <i>Claude</i></h3>
         <ul>
-          <li>Turned the question into ideas that can be tested, and wrote the pass marks down before testing.</li>
+          <li>Turned the question into ideas that can be tested and wrote the pass marks down before testing.</li>
           <li>Wrote the test engine and ran about 140 tests on 98 years of US stock prices.</li>
-          <li>Had a second AI agent redo the calculations on its own, and check the bot's code before launch.</li>
+          <li>Had a second AI agent redo the calculations on its own and check the bot's code before launch.</li>
           <li>Built the bot, its safety limits and the daily report.</li>
         </ul>
       </div>
@@ -63,8 +63,8 @@ const { A, C, D } = pilot.bots;
       <div class="read"><p>US stock prices from 1928 to 2025, costs included. <strong>The pass mark was set before the first test: at least 95% certainty that the advantage is real.</strong></p></div>
       <ul class="ideas">
         <li><div><b>Follow the trend</b><span class="how">Hold stocks only while prices are above their average of the last 10 months. Otherwise, hold cash.</span></div><p class="res">It cut the worst fall in half, −51% instead of −84%, but it didn't earn more. In the 2010s it cost about 7 points a year.</p></li>
-        <li><div><b>Step back when the market is nervous</b><span class="how">Hold fewer stocks when prices swing a lot, and more when they are calm.</span></div><p class="res">The closest to a real advantage, but a small one, and it came mostly from a few crises, such as 1929 and 2008.</p></li>
-        <li><div><b>Buy the dip</b><span class="how">Buy after a sharp short fall, and sell after the bounce.</span></div><p class="res">It only worked before costs. It traded so often that the costs ate everything.</p></li>
+        <li><div><b>Step back when the market is nervous</b><span class="how">Hold fewer stocks when prices swing a lot and more when they are calm.</span></div><p class="res">The closest to a real advantage, but a small one that came mostly from a few crises, such as 1929 and 2008.</p></li>
+        <li><div><b>Buy the dip</b><span class="how">Buy after a sharp short fall and sell after the bounce.</span></div><p class="res">It only worked before costs. It traded so often that the costs ate everything.</p></li>
       </ul>
 
       <figure class="sure" id="sure">
@@ -102,7 +102,7 @@ const { A, C, D } = pilot.bots;
     <div class="also">
       <div>
         <h3>Bitcoin: safer, not better.</h3>
-        <p>Before the pilot, we checked whether Bitcoin would be a better market. The best idea lost far less in the crashes but ended with much less money, and the certainty stopped at 72%. Bitcoin stayed out of the pilot.</p>
+        <p>Before the pilot, we checked whether Bitcoin would be a better market. The best idea lost far less in the crashes but ended with much less money. The certainty stopped at 72%. Bitcoin stayed out of the pilot.</p>
       </div>
       <a class="btn" href="/work/ai-trading-bot/bitcoin-study/">See the Bitcoin study <span aria-hidden="true">→</span></a>
     </div>
