@@ -93,10 +93,10 @@ export const projects: Work[] = [
     tag: 'Running at home',
     live: true,
     viz: 'agents',
-    area: 'Home',
-    icon: 'home',
+    area: 'Custom-made personal assistant',
+    icon: 'star',
     big: true,
-    benefit: 'My own assistant runs the house and files my receipts.',
+    benefit: 'She runs the house, monitors my finances and my health.',
     parts: ['Blinds that follow the sun', 'Solar and energy', 'A wall display', 'Receipts, filed on their own', 'Finances on a local AI', 'Portuguese, English, French'],
     line: 'My custom-made personal assistant, with a voice. She uses Claude when she needs real brain power and a local AI when she needs privacy.',
     // Fourth round, 2 December 2026: these sentences are Wilson's own edit of the proposal. DECISIONS.md lists what is
@@ -211,7 +211,7 @@ export const proofs: Work[] = [
     tag: 'Live · read-only',
     live: true,
     viz: 'term',
-    answer: '7 of 98 measures fail.',
+    answer: 'Finds the bugs before my users do.',
     line: 'Claude works on a live Power BI model, under my own permissions.',
     did: [
       { b: 'I connected Claude to a live Power BI model.', t: 'On its first day it ran all 98 measures and found 7 failing.' },

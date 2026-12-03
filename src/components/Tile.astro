@@ -16,7 +16,7 @@ const shot = w.big && w.proof && w.proof.kind === 'phone' ? w.proof : null;
     : <span class="card-v"><Viz kind={w.viz} /></span>}
   <span class="tile-b">
     <span class="tile-a">{w.icon && <Icon name={w.icon} />}{w.area}</span>
-    {shot && <span class="tile-o"><Viz kind="orbit" /></span>}
+    {shot && <span class="tile-o"><Viz kind={w.viz} /></span>}
     <span class="tile-h">{w.benefit}</span>
     {w.big && w.parts && <span class="tile-parts">{w.parts.map(p => <span>{p}</span>)}</span>}
     <span class="tile-n"><b>{w.name}</b><span class:list={['st', { live: w.live }]}>{w.tag}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
