@@ -223,7 +223,6 @@ import '../styles/hero.css';
 
   </nav>
 
-  <svg class="beam" aria-hidden="true"><path class="bh" pathLength="1" d="M0 0"/><path class="bc" pathLength="1" d="M0 0"/></svg>
 </section>
 <div class="hz-door" aria-hidden="true"><p class="dk"></p><p class="dt"></p></div>
 
@@ -231,7 +230,7 @@ import '../styles/hero.css';
 (function () {
   var d = document.documentElement, hero = document.querySelector('.hero'), mo = hero.querySelector('.mosaic'), zoom = document.querySelector('.hz-zoom');
   var tiles = [].slice.call(mo.querySelectorAll('.mtile')), art = mo.querySelector('.t-dash .art');
-  var alp = mo.querySelector('.t-alp'), core = alp.querySelector('.gal .core'), beam = hero.querySelector('.beam');
+  var alp = mo.querySelector('.t-alp'), dash = mo.querySelector('.t-dash');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var intro = d.classList.contains('hz-intro');
   var store = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
@@ -246,15 +245,25 @@ import '../styles/hero.css';
     t.setAttribute('aria-label', (t === alp ? 'Alpina, my custom-made personal assistant. ' : (n ? n.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim() + '. ' : '')) + (f ? f.textContent : ''));
   });
 
-  // Measured once, not animated: where the opening lands, the spark's path from the dashboard to Alpina, and how
-  // far each tile is from her (the wave's order). Measured with no focus, so the grid is at rest.
+  // Measured once, not animated: where the opening lands, where each tile waits under the dashboard before it is
+  // dealt, and its turn (the nearest first). Layout boxes (offset*), not screen boxes, so a second measure taken while
+  // a card is in flight is still right. Also how far each tile is from Alpina: the wave's order without the opening.
+  var TILT = [-7, 6, -4, 8, -6];
   function measure() {
-    var r = art.getBoundingClientRect(), h = hero.getBoundingClientRect(), c = core.getBoundingClientRect();
+    var r = art.getBoundingClientRect();
     zoom.style.setProperty('--x', r.left + 'px'); zoom.style.setProperty('--y', r.top + 'px');
     zoom.style.setProperty('--w', r.width + 'px'); zoom.style.setProperty('--h', r.height + 'px');
-    var x0 = r.left + r.width / 2 - h.left, y0 = r.top + r.height / 2 - h.top, x1 = c.left + c.width / 2 - h.left, y1 = c.top + c.height / 2 - h.top;
-    var p = 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'Q' + ((x0 + x1) / 2 + (y1 - y0) * .25).toFixed(1) + ' ' + ((y0 + y1) / 2 - (x1 - x0) * .25).toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1);
-    [].forEach.call(beam.querySelectorAll('path'), function (e) { e.setAttribute('d', p); });
+    var box = function (e) { return { x: e.offsetLeft + e.offsetWidth / 2, y: e.offsetTop + e.offsetHeight / 2, w: e.offsetWidth, h: e.offsetHeight }; };
+    var dk = box(dash);
+    tiles.filter(function (t) { return t !== dash; })
+      .map(function (t) { var b = box(t); return { t: t, b: b, far: Math.hypot(b.x - dk.x, b.y - dk.y) }; })
+      .sort(function (p, q) { return p.far - q.far; })
+      .forEach(function (p, i) {
+        var st = p.t.style;
+        st.setProperty('--dx', (dk.x - p.b.x).toFixed(1) + 'px'); st.setProperty('--dy', (dk.y - p.b.y).toFixed(1) + 'px');
+        st.setProperty('--s', (Math.min(dk.w / p.b.w, dk.h / p.b.h) * .86).toFixed(3));
+        st.setProperty('--rz', TILT[i % TILT.length] + 'deg'); st.setProperty('--o', i);
+      });
     var a = alp.getBoundingClientRect(), cx = a.left + a.width / 2, cy = a.top + a.height / 2, u = r.width + 12;
     tiles.forEach(function (t) {
       if (t === alp) { t.style.setProperty('--r', 0); return; }

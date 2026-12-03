@@ -1,6 +1,7 @@
 /* The hero (2 December 2026): a mosaic of the things I do, with Alpina at its centre. Replaces the WebGL membrane.
-   The opening: a dashboard fills the screen while three words punch over it, then pulls back into the smallest tile;
-   a spark runs from it to Alpina, she wakes, and the rest lights up from her. It plays once per visit (see Hero.astro).
+   The opening: a dashboard fills the screen while three words punch over it, then pulls back into the smallest tile.
+   The other tiles were under it, like a deck: they are dealt out from beneath it, the nearest first, and each squares
+   up as it lands. It plays once per visit (see Hero.astro).
    The mosaic makes room for what you look at: the tile with the focus grows and says its one line; a second click
    (or tap) on it is a door that grows to the whole screen in the colour of its chapter, and the page lands there.
    The smallest tile is a real dashboard: the visitor's own visit, live, kept only in their browser.
@@ -17,7 +18,7 @@
   --sans:'Mona Sans','Helvetica Neue',Arial,sans-serif;
   --hz0:.1s;--hz1:.05s;
 }
-html.hz-intro .hero{--hz0:3.4s;--hz1:3.55s}
+html.hz-intro .hero{--hz0:2.95s;--hz1:3.3s}
 .hero{overflow-x:clip}
 
 
@@ -126,6 +127,16 @@ html.hz-run .hero .mosaic .mtile.t-dash::after{animation-delay:calc(var(--hz0) -
 @keyframes hz-tin{from{opacity:0;transform:scale(.92)}}
 @keyframes hz-fade{from{opacity:0}}
 @keyframes hz-flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+/* With the opening: the dashboard lands at 2.8 s, on top of the deck, and the others are dealt from under it. Before
+   its turn each card waits under the dashboard, small enough to hide there, only its tilted corners showing. In flight
+   it casts a shadow, grows to its size and squares up; it lights as it lands. Later cards pass over earlier ones. */
+html.hz-intro .hero .mosaic .t-dash{z-index:9}
+html.hz-intro.hz-run .hero .mosaic .mtile.t-dash{animation-delay:2.15s}
+html.hz-intro.hz-run .hero .mosaic .mtile.t-dash::after{animation-delay:2.8s}
+html.hz-intro.hz-run .hero .mosaic .mtile:not(.t-dash){z-index:calc(1 + var(--o,0));animation:hz-deal .8s cubic-bezier(.16,.84,.24,1) backwards;animation-delay:calc(var(--hz0) + var(--o,0) * .1s)}
+html.hz-intro.hz-run .hero .mosaic .mtile:not(.t-dash)::after{animation-duration:.8s;animation-delay:calc(var(--hz0) + var(--o,0) * .1s + .6s)}
+html.hz-intro .hero .mosaic .mtile:not(.t-dash){will-change:translate,scale,rotate}
+@keyframes hz-deal{0%{translate:var(--dx,0) var(--dy,0);scale:var(--s,.3);rotate:var(--rz,0deg)}0%,88%{box-shadow:inset 0 0 0 1px var(--hair),0 20px 40px rgba(0,0,0,.5)}}
 html.hz-settled.hz-run .hero :is(.mosaic .mtile,.mosaic .mtile.t-dash,.me > *,.down){animation:none}
 html.hz-settled.hz-run .hero .mosaic .mtile.mtile::after{animation:none}
 
@@ -178,12 +189,6 @@ html.hz-intro.hz-run .hz-zoom .punch b{animation:hz-punch .5s cubic-bezier(.2,.9
 @keyframes hz-punch{0%{opacity:0;transform:scale(1.4)}18%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
 @keyframes hz-pull{to{left:var(--x,50vw);top:var(--y,50vh);width:var(--w,0px);height:var(--h,0px);padding:0;background-color:transparent}}
 @keyframes hz-sheet{to{border-radius:3px;box-shadow:none}}
-.hero .beam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible;display:none}
-html.hz-intro.hz-run:not(.hz-settled) .hero .beam{display:block}
-.hero .beam path{fill:none;stroke-linecap:round}
-.hero .beam .bh{stroke:rgba(143,208,255,.32);stroke-width:12;stroke-dasharray:.24 1.4;stroke-dashoffset:.24;animation:hz-beam .62s cubic-bezier(.5,0,.25,1) 2.8s both}
-.hero .beam .bc{stroke:#fff;stroke-width:2.6;stroke-dasharray:.16 1.4;stroke-dashoffset:.16;animation:hz-beam .62s cubic-bezier(.5,0,.25,1) 2.8s both}
-@keyframes hz-beam{to{stroke-dashoffset:-1.05}}
 
 /* ---------- Alpina: her galaxy as in her app, and the receipts agent at work ---------- */
 .hero .t-alp{gap:10px;background:linear-gradient(180deg,#071A26,#04121C);box-shadow:inset 0 0 0 1px rgba(143,208,255,.22)}
