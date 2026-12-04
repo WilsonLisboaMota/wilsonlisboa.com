@@ -236,6 +236,19 @@ export const proofs: Work[] = [
   },
 ];
 
+// The tools I use (4 December 2026): the CV's skills list (cv.astro, "SKILLS") plus Trino, which Wilson asked for
+// although no role on the CV used it. Each with its official logo, files in public/tools/ (made by
+// Website/stage-13-ferramentas/make-logos.mjs). SSRS is part of Power BI; SSMS is SQL Server's. Copilot is Microsoft's.
+// In his order, in four groups (g): reporting; SQL Server and moving data; the lakehouse; the business and AI.
+// k: how much larger a thin or wide logo draws in its tile. s: a shorter name, for under the app when there is no mouse.
+export const tools: { n: string; f: string; g: number; k?: number; s?: string }[] = [
+  { n: 'Power BI', f: 'powerbi.svg', g: 0 }, { n: 'Excel', f: 'excel.svg', g: 0 }, { n: 'Tableau', f: 'tableau.svg', g: 0 },
+  { n: 'SQL Server', f: 'sqlserver.svg', g: 1, k: 1.2 }, { n: 'Integration Services', f: 'ssis.svg', g: 1, s: 'SSIS' },
+  { n: 'Alteryx', f: 'alteryx.svg', g: 1, k: 1.3 }, { n: 'Mage.ai', f: 'mage.svg', g: 1 },
+  { n: 'Dremio', f: 'dremio.svg', g: 2 }, { n: 'Databricks', f: 'databricks.svg', g: 2 }, { n: 'Trino', f: 'trino.svg', g: 2, k: 1.2 },
+  { n: 'Business Central', f: 'businesscentral.svg', g: 3 }, { n: 'Claude', f: 'claude.svg', g: 3 }, { n: 'Copilot', f: 'copilot.png', g: 3 },
+];
+
 // ---------- Leadership ----------
 // Only recommendations their authors approved. Excerpts are exact cuts, marked with an ellipsis.
 // cut: the few words on the card, an exact cut of the excerpt. text: the excerpt, shown when the card is opened.

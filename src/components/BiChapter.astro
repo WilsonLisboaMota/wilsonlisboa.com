@@ -4,7 +4,7 @@
 // learned. It replaced the Today card and the steps of the path, which Wilson found confusing and of little use: the
 // past now only appears as the reason the present can be trusted. Every role and date stays on the CV.
 // Then the proof, as cards. The section is a sheet laid over the dark one before it.
-import { job, proofs } from '../data/site';
+import { job, proofs, tools } from '../data/site';
 import Card from './Card.astro';
 import Sheet from './Sheet.astro';
 import Icon from './Icon.astro';
@@ -88,6 +88,18 @@ const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 
     <div class:list={['cards', proofs.length === 3 ? 'three' : 'two']} data-seq>
       {proofs.map(p => <Card w={p} />)}
     </div>
+
+    <!-- The tools I use: the apps on a dock, with their official logos (see the tools list in site.ts). A divider, as
+         on a computer's dock, between his groups. -->
+    <h3 class="sub">Some of the tools I use</h3>
+    <ul class="tw" data-play aria-label="Some of the tools I use">
+      {tools.map((t, i) => (
+        <Fragment>
+          {i > 0 && t.g !== tools[i - 1].g && <li class="tw-sep" aria-hidden="true"></li>}
+          <li class="tw-a" style={`--i:${i}${t.k ? `;--k:${t.k}` : ''}`}><span class="tw-i"><img src={`/tools/${t.f}`} alt="" width="48" height="48" loading="lazy" decoding="async" /></span><span class:list={['tw-n', { long: !!t.s }]}>{t.n}</span>{t.s && <span class="tw-s" aria-hidden="true">{t.s}</span>}</li>
+        </Fragment>
+      ))}
+    </ul>
   </div>
   {proofs.filter(p => !p.external).map(p => <Sheet w={p} />)}
 </section>

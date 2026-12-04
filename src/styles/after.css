@@ -856,3 +856,38 @@
 /* Two proof cards, when "Me vs Claude" joined "Claude × Power BI": two columns, not three with a hole. */
 @media (min-width:640px){#work .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:900px){#work .cards.two .card-v{aspect-ratio:5/2}#work .cards.two .vz-term{padding:0 46px;gap:9px;font-size:14.5px}}
+
+/* The tools I use (4 December 2026): the apps of the CV's skills list (plus Trino), with their official logos, in
+   Wilson's four groups. Two forms, one list:
+   - Without a mouse, or narrower than 760 px: an app folder, one row per group, a hairline between the rows, the name
+     under each app (a shorter one where the full name would not fit, such as SSIS).
+   - With a mouse: a dock like a computer's, a divider between the groups. The app pointed at grows from its foot and
+     its two neighbours a little (focus: one goes forward); its name shows under it (above, it covered the heading).
+   Without a mouse, when the folder reaches the middle of the screen (.play), the apps hop in turn, as an app does when
+   it opens. Nothing waits for the script: the list is complete without it.
+   Two bold moves were tried and taken out on 4 December 2026 (Wilson): the dock stuck to the bottom of the screen
+   through the whole chapter (it covered too much, and it was not clear what it was), then the apps flying into the
+   dock with the scroll. The section stays plain. */
+#work .tw{--ts:60px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:20px 14px;max-width:440px;margin:34px auto 0;padding:22px 16px 18px;border-radius:30px;background:color-mix(in srgb,var(--fg) 6%,var(--bg));box-shadow:inset 0 0 0 1px var(--hair2)}
+#work .tw-sep{flex-basis:100%;height:1px;margin:-4px 10px;background:var(--hair2)}
+#work .tw-a{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+#work .tw-i{display:grid;place-items:center;width:var(--ts);height:var(--ts);border-radius:calc(var(--ts) * .26);background:#fff;box-shadow:0 1px 2px rgba(13,27,36,.1),0 6px 16px rgba(13,27,36,.08)}
+#work .tw-i img{width:calc(var(--ts) * .6 * var(--k,1));height:calc(var(--ts) * .6 * var(--k,1));object-fit:contain}
+#work :is(.tw-n,.tw-s){margin-top:8px;color:var(--fg2);font-size:13px;line-height:1.2;font-weight:500;white-space:nowrap}
+#work .tw-n.long{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media (hover:hover) and (min-width:760px){
+  #work .tw{--ts:clamp(44px,4.3vw,68px);flex-wrap:nowrap;align-items:flex-end;gap:clamp(8px,1vw,14px);width:max-content;max-width:100%;margin-top:40px;padding:12px clamp(12px,1.2vw,16px);border-radius:calc(var(--ts) * .3 + 12px)}
+  #work .tw-sep{flex-basis:auto;align-self:stretch;width:1px;height:auto;margin:6px clamp(2px,.4vw,6px);background:var(--hair)}
+  #work .tw-s{display:none}
+  #work .tw-n,#work .tw-n.long{position:absolute;top:calc(100% + 8px);left:50%;z-index:1;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;translate:-50% -4px;scale:.76;transform-origin:50% 0;padding:6px 11px;border-radius:9px;background:var(--solid);color:var(--on-solid);font-size:16px;font-weight:560;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+}
+@media (prefers-reduced-motion:no-preference){
+  @media (hover:hover) and (min-width:760px){
+    #work .tw-a:hover{transform:translateY(-12px) scale(1.3)}
+    #work .tw-a:hover .tw-n{opacity:1;translate:-50% 0}
+    #work .tw-a:has(+ .tw-a:hover),#work .tw-a:hover + .tw-a{transform:translateY(-4px) scale(1.1)}
+  }
+  #work .tw.play .tw-i{animation:tw-hop .9s cubic-bezier(.3,.7,.4,1) backwards;animation-delay:calc(var(--i,0) * .07s)}
+}
+@media (prefers-reduced-motion:reduce) and (hover:hover) and (min-width:760px){#work .tw-a:hover .tw-n{opacity:1;translate:-50% 0}}
+@keyframes tw-hop{0%,100%{translate:0 0}28%{translate:0 -16px}52%{translate:0 0}70%{translate:0 -5px}86%{translate:0 0}}
